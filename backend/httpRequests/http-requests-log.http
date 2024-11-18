@@ -1,0 +1,96 @@
+POST http://localhost:5454/auth/signup
+Content-Type: application/json
+Content-Length: 113
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.2.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "fullName": "Norah Walker",
+  "email": "thanh@gmail.com",
+  "password": "123123",
+  "role": "ROLE_CUSTOMER"
+}
+
+<> 2024-11-13T191329.500.json
+
+###
+
+POST http://localhost:5454/auth/signup
+Content-Type: application/json
+Content-Length: 113
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.2.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "fullName": "Norah Walker",
+  "email": "thanh@gmail.com",
+  "password": "123123",
+  "role": "ROLE_CUSTOMER"
+}
+
+<> 2024-11-13T191317.500.json
+
+###
+
+POST http://localhost:5454/auth/signup
+Content-Type: application/json
+Content-Length: 113
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.2.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "fullName": "Norah Walker",
+  "email": "thanh@gmail.com",
+  "password": "123123",
+  "role": "ROLE_CUSTOMER"
+}
+
+<> 2024-11-13T191310.500.json
+
+###
+
+POST http://localhost:5454/auth/signup
+Content-Type: application/json
+Content-Length: 163
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.2.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "id": 1,
+  "fullName": "Norah Walker",
+  "email": "thanh@gmail.com",
+  "password": "123123",
+  "role": "ROLE_CUSTOMER",
+  "favourites": [],
+  "addresses": []
+}
+
+<> 2024-11-13T190047.500.json
+
+###
+
+POST http://localhost:5454/auth/signup
+Content-Type: application/json
+Content-Length: 130
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.2.1
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "id": 0,
+  "fullName": "",
+  "email": "",
+  "password": "",
+  "role": "ROLE_CUSTOMER",
+  "favourites": [],
+  "addresses": []
+}
+
+<> 2024-11-13T185946.500.json
+
+###
+

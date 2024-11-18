@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9a7fa6ea-a0e7-4eec-99f2-35925236616a" name="Changes" comment="order api" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;NorahWalker&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/NorahWalker/Food-Odering-Web.git&quot;,
+    &quot;accountId&quot;: &quot;85b5faeb-e6a9-4a62-b1c1-23bd36d81dc4&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2oEtfquF5d1xNkk9z282QhTo8hR" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "HTTP Request.generated-requests | #2.executor": "Run",
+    "JUnit.FoodOrderingWebApplicationTests.executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Spring Boot.FoodOrderingWebApplication.executor": "Run",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Final project/Food-Ordering-Web",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.5448276",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="Spring Boot.FoodOrderingWebApplication">
+    <configuration name="generated-requests | #2" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" index="2" requestIdentifier="#2" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="FoodOrderingWebApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="Food-Ordering-Web" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.norah.FoodOrderingWebApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.norah.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.FoodOrderingWebApplication" />
+        <item itemvalue="HTTP Request.generated-requests | #2" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.21829.227" />
+        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-IU-242.21829.227" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9a7fa6ea-a0e7-4eec-99f2-35925236616a" name="Changes" comment="" />
+      <created>1730446669639</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1730446669639</updated>
+      <workItem from="1730446670598" duration="1910000" />
+      <workItem from="1730449964723" duration="501000" />
+      <workItem from="1730450568123" duration="7774000" />
+      <workItem from="1730526895430" duration="309000" />
+      <workItem from="1730698163284" duration="1004000" />
+      <workItem from="1730878955319" duration="7339000" />
+      <workItem from="1730963037152" duration="88000" />
+      <workItem from="1731498349996" duration="9566000" />
+      <workItem from="1731559799183" duration="14394000" />
+      <workItem from="1731658598490" duration="10406000" />
+      <workItem from="1731677453583" duration="12496000" />
+      <workItem from="1731747524556" duration="8678000" />
+      <workItem from="1731759651360" duration="6616000" />
+      <workItem from="1731836352125" duration="44000" />
+      <workItem from="1731909028092" duration="48000" />
+    </task>
+    <task id="LOCAL-00001" summary="create JwtConstant to create header and validate for JWT token. Add a bit detail for JwtTokenValidator">
+      <option name="closed" value="true" />
+      <created>1730699116458</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1730699116458</updated>
+    </task>
+    <task id="LOCAL-00002" summary="create JwtConstant to create header and validate for JWT token. Add a bit detail for JwtTokenValidator">
+      <option name="closed" value="true" />
+      <created>1730882781438</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1730882781438</updated>
+    </task>
+    <task id="LOCAL-00003" summary="complete set authorities for user and create signup function (AuthController). Create JwtProvider and complete the logic for it. Create AuthResponse and CartRepository just to support for AuthController, nothing much in there yet">
+      <option name="closed" value="true" />
+      <created>1730883201116</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1730883201116</updated>
+    </task>
+    <task id="LOCAL-00004" summary="complete set authorities for user and create signup function (AuthController). Create JwtProvider and complete the logic for it. Create AuthResponse and CartRepository just to support for AuthController, nothing much in there yet">
+      <option name="closed" value="true" />
+      <created>1730883217927</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1730883217927</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Login and user profile (1)">
+      <option name="closed" value="true" />
+      <created>1730963117907</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1730963117907</updated>
+    </task>
+    <task id="LOCAL-00006" summary="create restaurant api. Fix bugs when testing on postman (login, register, profile, time showing on Create Restaurant section, get user restaurants, add to favourite)">
+      <option name="closed" value="true" />
+      <created>1731669137827</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1731669137827</updated>
+    </task>
+    <task id="LOCAL-00007" summary="create food api">
+      <option name="closed" value="true" />
+      <created>1731684632157</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1731684632157</updated>
+    </task>
+    <task id="LOCAL-00008" summary="create some function for category &amp; ingredient, ingredient category">
+      <option name="closed" value="true" />
+      <created>1731751280921</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1731751280921</updated>
+    </task>
+    <task id="LOCAL-00009" summary="cart api">
+      <option name="closed" value="true" />
+      <created>1731756278236</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1731756278236</updated>
+    </task>
+    <task id="LOCAL-00010" summary="order api">
+      <option name="closed" value="true" />
+      <created>1731766300566</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1731766300566</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="complete JwtTokenValidator. Set user role = customer as default. Create CustomUserDetailsService to stop generate auto password." />
+    <MESSAGE value="create JwtConstant to create header and validate for JWT token. Add a bit detail for JwtTokenValidator" />
+    <MESSAGE value="complete set authorities for user and create signup function (AuthController). Create JwtProvider and complete the logic for it. Create AuthResponse and CartRepository just to support for AuthController, nothing much in there yet" />
+    <MESSAGE value="Login and user profile (1)" />
+    <MESSAGE value="create restaurant api. Fix bugs when testing on postman (login, register, profile, time showing on Create Restaurant section, get user restaurants, add to favourite)" />
+    <MESSAGE value="create food api" />
+    <MESSAGE value="create some function for category &amp; ingredient, ingredient category" />
+    <MESSAGE value="cart api" />
+    <MESSAGE value="order api" />
+    <option name="LAST_COMMIT_MESSAGE" value="order api" />
+  </component>
+</project>
