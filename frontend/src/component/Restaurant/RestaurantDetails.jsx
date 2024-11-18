@@ -1,0 +1,136 @@
+import { Grid, Divider, Typography, FormControl, RadioGroup, FormControlLabel, Radio } from '@mui/material'
+import React, { useState } from 'react'
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import MenuCard from './MenuCard';
+
+
+const categories = [
+    "Pizza",
+    "Borgor",
+    "Chicken",
+    "Coke"
+]
+
+const foodTypes = [
+    { label: "All", value: "all" },
+    { label: "Vegetarian only", value: "vegetarian" },
+    { label: "Non-vegetarian", value: "non_veg" },
+    { label: "Seasonal", value: "seasonal" }
+]
+
+const menu = [1, 1, 1, 1, 1, 1]
+
+
+const RestaurantDetails = () => {
+    const [foodType, setFoodType] = useState("all")
+    const handleFilter = (e) => {
+        console.log(e.target.value, e.target.item)
+    }
+    return (
+        <div className='px-5 lg:px-20'>
+            <section>
+                <h3 className='text-gray-500 py-2 mt-10'>Home/Vietnam/Hamborgor</h3>
+                <div>
+                    <Grid container spacing={2}>
+                        <Grid item xs={12}>
+
+                            <img className="w-full h-[40vh] object-cover"
+                                src="https://r4.wallpaperflare.com/wallpaper/672/503/735/fast-food-junk-food-food-hamburger-wallpaper-f8e6ed684030bc18104c410ed862849a.jpg"
+                                alt="" />
+
+                        </Grid>
+                        <Grid item xs={12} lg={6}>
+
+                            <img className="w-full h-[40vh] object-cover"
+                                src="https://plus.unsplash.com/premium_photo-1683619761464-6b7c9a2716a8?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZmFzdGZvb2R8ZW58MHx8MHx8fDA%3D"
+                                alt="" />
+
+                        </Grid>
+                        <Grid item xs={12} lg={6}>
+
+                            <img className="w-full h-[40vh] object-cover"
+                                src="https://r4.wallpaperflare.com/wallpaper/234/543/684/food-pizza-wallpaper-18e67da860d05c78a00c11ce4872243a.jpg"
+                                alt="" />
+
+                        </Grid>
+
+                    </Grid>
+                </div>
+                <div className='pt-3 pb-5'>
+                    <h1 className='text-4x1 font-semibold'>Hamborgor</h1>
+                    <p className='text-gray-500 mt-1'>
+                        Uwuwewewe Onyetenwewe Ugweuhem Osas
+                    </p>
+
+                    <div className='space-y-3 mt-3'>
+                        <p className='text-gray-500 flex items-center gap-3'>
+                            <LocationOnIcon />
+                            <span>Somewhere u can't never find</span>
+
+                        </p>
+                        <p className='text-gray-500 flex items-center gap-3'>
+                            <CalendarTodayIcon />
+                            <span>Mon-Sun 8:00 AM - 11:00 PM</span>
+
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+            <Divider />
+            <section className='pt-[2rem] lg:flex relative'>
+                <div className='space-y-10 lg:w-[20%] filter'>
+
+                    <div className='box space-y-5 lg:sticky top-28'>
+                        <div>
+                            <Typography variant='h5' sx={{ paddingBottom: "1rem" }}>
+                                Food Type
+                            </Typography>
+
+                            <FormControl className='py-10 space-y-5' component={"fieldset"}>
+                                <RadioGroup onChange={handleFilter} name='food_type' value={foodType}>
+                                    {foodTypes.map((item) =>
+                                    (<FormControlLabel
+                                        key={item.value}
+                                        value={item.value}
+                                        control={<Radio />}
+                                        label={item.label}
+                                    />))}
+                                </RadioGroup>
+                            </FormControl>
+                        </div>
+                        <Divider />
+                        <div>
+                            <Typography variant='h5' sx={{ paddingBottom: "1rem" }}>
+                                Food Category
+                            </Typography>
+
+                            <FormControl className='py-10 space-y-5' component={"fieldset"}>
+                                <RadioGroup onChange={handleFilter} name='food_type' value={foodType}>
+                                    {categories.map((item) =>
+                                    (<FormControlLabel
+                                        key={item}
+                                        value={item}
+                                        control={<Radio />}
+                                        label={item}
+                                    />))}
+                                </RadioGroup>
+                            </FormControl>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div className='space-y-5 lg:w-[80%] lg:pl-10'>
+                    {menu.map((item) => <MenuCard />)}
+                </div>
+
+            </section>
+
+
+        </div>
+    )
+}
+
+export default RestaurantDetails
