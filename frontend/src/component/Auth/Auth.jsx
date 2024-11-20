@@ -15,10 +15,13 @@ export const Auth = () => {
     return (
         <>
 
-            <Modal onClose={handleOnClose} open={location.pathname === "/account/login" || location.pathname === "/account/register"}>
+            <Modal onClose={handleOnClose} open={location.pathname === "/account/register" 
+                || location.pathname === "/account/login"}>
+
                 <Box sx={style}>
                     {location.pathname === "/account/register" ? <RegisterForm /> : <LoginForm />}
                 </Box>
+                
             </Modal>
 
         </>

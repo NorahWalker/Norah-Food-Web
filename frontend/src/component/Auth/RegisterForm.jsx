@@ -2,6 +2,8 @@ import { Button, FormControl, InputLabel, MenuItem, Select, TextField, Typograph
 import { Field, Form, Formik } from 'formik'
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { registerUser } from '../State/Authentication/Action'
 
 const initialState = {
     fullName: "",
@@ -11,11 +13,13 @@ const initialState = {
 };
 
 export const RegisterForm = () => {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
+    const dispatch = useDispatch()
 
     const handleSubmit = (values) => {
         console.log("form values", values)
-    }
+        dispatch(registerUser({ userData: values, navigate }))
+    };
 
     return (
         <div>
