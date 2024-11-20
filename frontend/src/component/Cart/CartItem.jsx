@@ -38,7 +38,7 @@ export const CartItem = () => {
                 </div>
             </div>
             <div className='pt-3 space-x-2'>
-{[1,1,1,].map((item)=><Chip label={"Bread"}/>)}
+                {[1, 1, 1,].map((item) => <Chip label={"Bread"} />)}
             </div>
         </div>
     )
