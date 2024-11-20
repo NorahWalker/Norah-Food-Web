@@ -7,7 +7,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik';
 // import * as Yup from "yup"
 
 
-const style = {
+export const style = {
     position: 'absolute',
     top: '50%',
     left: '50%',
@@ -38,7 +38,7 @@ const Cart = () => {
     const handleOpenAddressModal = () => setOpen(true);
     const [open, setOpen] = React.useState(false);
     const handleClose = () => setOpen(false);
-    const handleSubmit = (value) => { 
+    const handleSubmit = (value) => {
         console.log("form value", value)
     }
 
@@ -115,61 +115,61 @@ const Cart = () => {
                     <Formik initialValues={initialValues}
                         // validationSchema={validationSchema}
                         onSubmit={handleSubmit}>
-<Form>
-    <Grid container spacing={2}>
-                            <Grid item xs={12}>
-                                <Field
-                                    as={TextField}
-                                    name="streetAddress"
-                                    label="Street address"
-                                    fullWidth 
-                                    variant="outlined"
-                                    error={!ErrorMessage("streetAddress")}
-                                // helperText={
-                                //     <ErrorMessage>
-                                //         {(msg) => <span className='text-red-600'>{msg}</span>}
-                                //     </ErrorMessage>
-                                // }
-                                />
-                            </Grid>
+                        <Form>
+                            <Grid container spacing={2}>
+                                <Grid item xs={12}>
+                                    <Field
+                                        as={TextField}
+                                        name="streetAddress"
+                                        label="Street address"
+                                        fullWidth
+                                        variant="outlined"
+                                        error={!ErrorMessage("streetAddress")}
+                                    // helperText={
+                                    //     <ErrorMessage>
+                                    //         {(msg) => <span className='text-red-600'>{msg}</span>}
+                                    //     </ErrorMessage>
+                                    // }
+                                    />
+                                </Grid>
 
-                            <Grid item xs={12}>
-                                <Field
-                                    as={TextField}
-                                    name="postalCode"
-                                    label="Postal Code"
-                                    fullWidth 
-                                    variant="outlined"
-                                    error={!ErrorMessage("streetAddress")}
-                                // helperText={
-                                //     <ErrorMessage>
-                                //         {(msg) => <span className='text-red-600'>{msg}</span>}
-                                //     </ErrorMessage>
-                                // }
-                                />
-                            </Grid>
+                                <Grid item xs={12}>
+                                    <Field
+                                        as={TextField}
+                                        name="postalCode"
+                                        label="Postal Code"
+                                        fullWidth
+                                        variant="outlined"
+                                        error={!ErrorMessage("streetAddress")}
+                                    // helperText={
+                                    //     <ErrorMessage>
+                                    //         {(msg) => <span className='text-red-600'>{msg}</span>}
+                                    //     </ErrorMessage>
+                                    // }
+                                    />
+                                </Grid>
 
-                            <Grid item xs={12}>
-                                <Field
-                                    as={TextField}
-                                    name="city"
-                                    label="City"
-                                    fullWidth
-                                    variant="outlined"
-                                    error={!ErrorMessage("city")}
-                                // helperText={
-                                //     <ErrorMessage>
-                                //         {(msg) => <span className='text-red-600'>{msg}</span>}
-                                //     </ErrorMessage>
-                                // }
-                                />
+                                <Grid item xs={12}>
+                                    <Field
+                                        as={TextField}
+                                        name="city"
+                                        label="City"
+                                        fullWidth
+                                        variant="outlined"
+                                        error={!ErrorMessage("city")}
+                                    // helperText={
+                                    //     <ErrorMessage>
+                                    //         {(msg) => <span className='text-red-600'>{msg}</span>}
+                                    //     </ErrorMessage>
+                                    // }
+                                    />
+                                </Grid>
+                                <Grid item xs={12}>
+                                    <Button fullWidth variant='contained' type="submit" color="primary">Deliver Here</Button>
+                                </Grid>
                             </Grid>
-<Grid item xs={12}>
-<Button fullWidth variant='contained' type="submit" color="primary">Deliver Here</Button>
-</Grid>
-                        </Grid>
-</Form>
-                        
+                        </Form>
+
 
                     </Formik>
                 </Box>

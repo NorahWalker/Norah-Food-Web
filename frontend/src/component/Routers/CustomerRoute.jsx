@@ -5,6 +5,7 @@ import Home from '../Home/Home'
 import RestaurantDetails from '../Restaurant/RestaurantDetails'
 import Cart from '../Cart/Cart'
 import Profile from '../Profile/Profile'
+import { Auth } from '../Auth/Auth'
 
 
 export const CustomerRoute = () => {
@@ -18,6 +19,7 @@ export const CustomerRoute = () => {
                 <Route path='/cart' element={<Cart />} />
                 <Route path='/my-profile/*' element={<Profile />} />
             </Routes>
+            <Auth />
         </div>
     )
 }
