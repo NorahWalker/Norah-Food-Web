@@ -24,8 +24,8 @@ export const topMeel=[
         title:"ZingSpeed"
     },
     {
-        image:"https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/3070070/ss_e04fce1ff4ea817b3776bd5bf5b8267ecfdf6d71.1920x1080.jpg?t=1729839700",
-        title:"TCG Card Shop"
+        image:"https://images.pexels.com/photos/434295/pexels-photo-434295.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+        title:"Sinh Tố"
     }
 
 ]

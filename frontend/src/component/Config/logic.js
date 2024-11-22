@@ -1,5 +1,5 @@
-export const isPresentInFavorite = (favorites, restaurant) => {
-    for(let item of favorites){
+export const isPresentInFavorite = (favorite, restaurant) => {
+    for(let item of favorite){
         if(restaurant.id===item.id){
             return true
         }

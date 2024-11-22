@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import UserProfile from './UserProfile'
 import { Address } from './Address'
 import { Events } from './Events'
-import { Orders } from './Orders'
+import { Orders } from './Orders'    
 import { Favourites } from './Favourites'
 
 const Profile = () => {

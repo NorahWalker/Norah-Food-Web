@@ -1,16 +1,18 @@
 import { Grid, Divider, Typography, FormControl, RadioGroup, FormControlLabel, Radio } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import MenuCard from './MenuCard';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+import { getRestaurantById, getRestaurantsCategory } from '../State/Restaurant/Action';
+import { getMenuItemsByRestaurantId } from '../State/Menu/Action';
 
 
-const categories = [
-    "Pizza",
-    "Borgor",
-    "Chicken",
-    "Coke"
-]
+
+
+
 
 const foodTypes = [
     { label: "All", value: "all" },
@@ -24,9 +26,45 @@ const menu = [1, 1, 1, 1, 1, 1]
 
 const RestaurantDetails = () => {
     const [foodType, setFoodType] = useState("all")
+
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+    const jwt = localStorage.getItem("jwt")
+    const { auth, restaurant, menu } = useSelector(store => store)
+    const [selectedCategory, setSelectedCategory] = useState("")
+
+    const { id, city } = useParams();
+
+
+
     const handleFilter = (e) => {
-        console.log(e.target.value, e.target.item)
+        setFoodType(e.target.value)
+        console.log(e.target.value, e.target.name)
     }
+    const handleFilterCategory = (e, value) => {
+        setSelectedCategory(value)
+        console.log(e.target.value, e.target.name, value)
+    }
+
+    console.log("restaurant", restaurant)
+
+    useEffect(() => {
+        dispatch(getRestaurantById({ restaurantId: id, jwt }))
+        dispatch(getRestaurantsCategory({ restaurantId: id, jwt }))
+
+    }, [])
+
+    useEffect(() => {
+        dispatch(getMenuItemsByRestaurantId({
+            restaurantId: id,
+            jwt,
+            vegetarian: foodType === "vegetarian",
+            nonVegetarian: foodType === "non_vegetarian",
+            seasonal: foodType === "seasonal",
+            foodCategory: selectedCategory,
+        }))
+    }, [selectedCategory, foodType])
+
     return (
         <div className='px-5 lg:px-20'>
             <section>
@@ -36,14 +74,14 @@ const RestaurantDetails = () => {
                         <Grid item xs={12}>
 
                             <img className="w-full h-[40vh] object-cover"
-                                src="https://r4.wallpaperflare.com/wallpaper/672/503/735/fast-food-junk-food-food-hamburger-wallpaper-f8e6ed684030bc18104c410ed862849a.jpg"
+                                src={restaurant.restaurant?.images[0]}
                                 alt="" />
 
                         </Grid>
                         <Grid item xs={12} lg={6}>
 
                             <img className="w-full h-[40vh] object-cover"
-                                src="https://plus.unsplash.com/premium_photo-1683619761464-6b7c9a2716a8?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZmFzdGZvb2R8ZW58MHx8MHx8fDA%3D"
+                                src={restaurant.restaurant?.images[1]}
                                 alt="" />
 
                         </Grid>
@@ -58,9 +96,9 @@ const RestaurantDetails = () => {
                     </Grid>
                 </div>
                 <div className='pt-3 pb-5'>
-                    <h1 className='text-4x1 font-semibold'>Hamborgor</h1>
+                    <h1 className='text-4x1 font-semibold'>{restaurant.restaurant?.name}</h1>
                     <p className='text-gray-500 mt-1'>
-                        Uwuwewewe Onyetenwewe Ugweuhem Osas
+                        {restaurant.restaurant?.description}
                     </p>
 
                     <div className='space-y-3 mt-3'>
@@ -107,13 +145,18 @@ const RestaurantDetails = () => {
                             </Typography>
 
                             <FormControl className='py-10 space-y-5' component={"fieldset"}>
-                                <RadioGroup onChange={handleFilter} name='food_type' value={foodType}>
-                                    {categories.map((item) =>
+                                <RadioGroup
+                                    onChange={handleFilterCategory}
+                                    name='food_category'
+                                    value={selectedCategory}
+                                >
+                                    
+                                    {restaurant.categories.map((item) =>
                                     (<FormControlLabel
                                         key={item}
-                                        value={item}
+                                        value={item.name}
                                         control={<Radio />}
-                                        label={item}
+                                        label={item.name}
                                     />))}
                                 </RadioGroup>
                             </FormControl>
@@ -123,7 +166,7 @@ const RestaurantDetails = () => {
                 </div>
 
                 <div className='space-y-5 lg:w-[80%] lg:pl-10'>
-                    {menu.map((item) => <MenuCard />)}
+                    {menu.menuItems.map((item) => <MenuCard item={item} />)}
                 </div>
 
             </section>

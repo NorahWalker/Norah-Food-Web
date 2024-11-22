@@ -16,7 +16,7 @@ const menuItemReducer = (state = initialState, action) => {
     switch (action.type) {
         case actionTypes.CREATE_MENU_ITEM_REQUEST:
         case actionTypes.GET_MENU_ITEMS_BY_RESTAURANT_ID_REQUEST:
-        case actionTypes.UPDATE_MENU_ITEMS_ABILITY_REQUEST:
+        case actionTypes.UPDATE_MENU_ITEMS_AVAIBILITY_REQUEST:
         case actionTypes.SEARCH_MENU_ITEM_REQUEST:
         case actionTypes.DELETE_MENU_ITEM_REQUEST:
 
@@ -50,7 +50,7 @@ const menuItemReducer = (state = initialState, action) => {
                     (menuItem) => menuItem._id !== action.payload),
             };
 
-        case actionTypes.UPDATE_MENU_ITEMS_ABILITY_FAILURE:
+        case actionTypes.UPDATE_MENU_ITEMS_AVAIBILITY_SUCCESS:
             console.log("update items id", action.payload.id);
             return {
                 ...state,
@@ -70,7 +70,7 @@ const menuItemReducer = (state = initialState, action) => {
 
         case actionTypes.CREATE_MENU_ITEM_FAILURE:
         case actionTypes.GET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE:
-        case actionTypes.UPDATE_MENU_ITEMS_ABILITY_FAILURE:
+        case actionTypes.UPDATE_MENU_ITEMS_AVAIBILITY_FAILURE:
         case actionTypes.SEARCH_MENU_ITEM_FAILURE:
         case actionTypes.DELETE_MENU_ITEM_FAILURE:
 

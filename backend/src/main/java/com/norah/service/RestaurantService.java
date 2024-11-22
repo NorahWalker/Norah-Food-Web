@@ -25,4 +25,5 @@ public interface RestaurantService {
     public RestaurantDto addToFavourites(Long restaurantId, User user) throws Exception;
 
     public Restaurant updateRestaurantStatus(Long id) throws Exception;
+
 }

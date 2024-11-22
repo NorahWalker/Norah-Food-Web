@@ -1,4 +1,4 @@
-import { api } from "../../../config/api";
+import { api } from "../../Config/api";
 import {
     CREATE_MENU_ITEM_FAILURE,
     CREATE_MENU_ITEM_REQUEST,
@@ -30,7 +30,7 @@ export const createMenuItem = ({ menu, jwt }) => {
                     headers: { Authorization: `Bearer ${jwt}`, }
                 }
             );
-            console.log("created menu", data),
+            console.log("created menu", data);
                 dispatch({ type: CREATE_MENU_ITEM_SUCCESS, payload: data })
 
 
@@ -49,18 +49,18 @@ export const getMenuItemsByRestaurantId = (reqData) => {
             const { data } = await api.get(`/api/food/restaurant/${reqData.restaurantId}
                 ?vegetarian=${reqData.vegetarian}
                 &nonVegetarian=${reqData.nonVegetarian}
-                &seasonal=${reqData.seasonal}
-                &food_category=${reqData.food_category}`,
+                &seasonal=${reqData.seasonal} 
+                &food_category=${reqData.foodCategory}`,
                 {
                     headers: { Authorization: `Bearer ${reqData.jwt}`, }
                 }
             );
-            console.log("get menu items by restaurant id", data),
+            console.log("get menu items by restaurant id", data);
                 dispatch({ type: GET_MENU_ITEMS_BY_RESTAURANT_ID_SUCCESS, payload: data })
 
 
         } catch (error) {
-
+            console.log("error", error)
             dispatch({ type: GET_MENU_ITEMS_BY_RESTAURANT_ID_FAILURE, payload: error });
         }
     };
@@ -73,10 +73,10 @@ export const searchMenuItem = ({ keyword, jwt }) => {
         try {
             const { data } = await api.get(`/api/food/search?name=${keyword}`,
                 {
-                    headers: { Authorization: `Bearer ${reqData.jwt}`, }
+                    headers: { Authorization: `Bearer ${jwt}`, }
                 }
             );
-            console.log("data ---------", data),
+            console.log("data ---------", data);
                 dispatch({ type: SEARCH_MENU_ITEM_SUCCESS, payload: data })
 
 
@@ -97,7 +97,7 @@ export const updateMenuItemsAvaibility = ({ foodId, jwt }) => {
                     headers: { Authorization: `Bearer ${jwt}`, }
                 }
             );
-            console.log("updated menu items avaibility", data),
+            console.log("updated menu items avaibility", data);
                 dispatch({ type: UPDATE_MENU_ITEMS_AVAIBILITY_SUCCESS, payload: data })
 
 
@@ -118,7 +118,7 @@ export const deleteFoodAction = ({ foodId, jwt }) => {
                     headers: { Authorization: `Bearer ${jwt}`, }
                 }
             );
-            console.log("foode deleted", data),
+            console.log("foode deleted", data);
                 dispatch({ type: DELETE_MENU_ITEM_SUCCESS, payload: foodId })
 
 

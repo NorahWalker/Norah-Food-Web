@@ -1,44 +1,53 @@
-import { api } from "../../../config/api"
+import { api } from "../../Config/api";
 import {
     GET_RESTAURANT_BY_ID_FAILURE,
     GET_RESTAURANT_BY_ID_REQUEST,
     GET_RESTAURANT_BY_ID_SUCCESS,
+
     UPDATE_RESTAURANT_STATUS_REQUEST,
     UPDATE_RESTAURANT_STATUS_SUCCESS,
     UPDATE_RESTAURANT_STATUS_FAILURE,
+
     GET_RESTAURANT_BY_USER_ID_REQUEST,
     GET_RESTAURANT_BY_USER_ID_SUCCESS,
     GET_RESTAURANT_BY_USER_ID_FAILURE,
-    GET_ALL_RESTAURANTS_REQUEST,    
-    GET_ALL_RESTAURANTS_SUCCESS,    
+
+    GET_ALL_RESTAURANTS_REQUEST,
+    GET_ALL_RESTAURANTS_SUCCESS,
     GET_ALL_RESTAURANTS_FAILURE,
+
     CREATE_RESTAURANT_REQUEST,
     CREATE_RESTAURANT_SUCCESS,
     CREATE_RESTAURANT_FAILURE,
-    UPDATE_RESTAURANT_STATUS_REQUEST,
-    UPDATE_RESTAURANT_STATUS_SUCCESS,
-    UPDATE_RESTAURANT_STATUS_FAILURE,
-    DELETE_RESTAURANT_REQUEST,
-    DELETE_RESTAURANT_SUCCESS,
-    DELETE_RESTAURANT_FAILURE,
+
     UPDATE_RESTAURANT_REQUEST,
     UPDATE_RESTAURANT_SUCCESS,
     UPDATE_RESTAURANT_FAILURE,
+
+    DELETE_RESTAURANT_REQUEST,
+    DELETE_RESTAURANT_SUCCESS,
+    DELETE_RESTAURANT_FAILURE,
+
     DELETE_EVENTS_REQUEST,
     DELETE_EVENTS_SUCCESS,
     DELETE_EVENTS_FAILURE,
+
     CREATE_CATEGORY_REQUEST,
     CREATE_CATEGORY_FAILURE,
     CREATE_CATEGORY_SUCCESS,
+
     CREATE_EVENTS_FAILURE,
     CREATE_EVENTS_SUCCESS,
     CREATE_EVENTS_REQUEST,
+
     GET_RESTAURANTS_CATEGORY_REQUEST,
     GET_RESTAURANTS_CATEGORY_SUCCESS,
     GET_RESTAURANTS_CATEGORY_FAILURE,
+
     GET_ALL_EVENTS_REQUEST,
     GET_ALL_EVENTS_SUCCESS,
     GET_ALL_EVENTS_FAILURE,
+
     GET_RESTAURANTS_EVENTS_FAILURE,
     GET_RESTAURANTS_EVENTS_REQUEST,
     GET_RESTAURANTS_EVENTS_SUCCESS
@@ -66,7 +75,7 @@ export const getRestaurantById = (reqData) => {
     return async (dispatch) => {
         dispatch({ type: GET_RESTAURANT_BY_ID_REQUEST });
         try {
-            const { data } = await api.get(`/api/restaurants/${reqData.restaurantId}`, {
+            const response = await api.get(`/api/restaurants/${reqData.restaurantId}`, {
                 headers: {
                     Authorization: `Bearer ${reqData.jwt}`,
                 },
@@ -196,7 +205,7 @@ export const getAllEvents = ({ jwt }) => {
     return async (dispatch) => {
         dispatch({ type: GET_ALL_EVENTS_REQUEST });
         try {
-            const res = await api.get(`/api/events`, data, {
+            const res = await api.get(`/api/events`, {
                 headers: {
                     Authorization: `Bearer ${jwt}`,
                 },
@@ -268,7 +277,7 @@ export const createCategoryAction = ({ reqData, jwt }) => {
     };
 };
 
-export const getRestaurantsCategory = ({jwt, restaurantId }) => {
+export const getRestaurantsCategory = ({ jwt, restaurantId }) => {
     return async (dispatch) => {
         dispatch({ type: GET_RESTAURANTS_CATEGORY_REQUEST });
         try {
@@ -281,7 +290,7 @@ export const getRestaurantsCategory = ({jwt, restaurantId }) => {
             dispatch({ type: GET_RESTAURANTS_CATEGORY_SUCCESS, payload: res.data });
 
         } catch (error) {
-           
+            console.log("error", error)
             dispatch({ type: GET_RESTAURANTS_CATEGORY_FAILURE, payload: error });
         }
     };
