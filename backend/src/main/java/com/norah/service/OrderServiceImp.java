@@ -34,7 +34,6 @@ public class OrderServiceImp implements OrderService {
     private CartService cartService;
 
 
-
     @Override
     public Order createOrder(OrderRequest order, User user) throws Exception {
 
@@ -42,7 +41,7 @@ public class OrderServiceImp implements OrderService {
 
         Address savedAddress = addressRepository.save(shippingAddress);
 
-        if(!user.getAddresses().contains(shippingAddress)) {
+        if (!user.getAddresses().contains(savedAddress)) {
             user.getAddresses().add(savedAddress);
             userRepository.save(user);
         }
@@ -60,31 +59,35 @@ public class OrderServiceImp implements OrderService {
 
         List<OrderItem> orderItems = new ArrayList<>();
 
-        for(CartItem cartItem : cart.getItems()){
+        for (CartItem cartItem : cart.getItems()) {
             OrderItem orderItem = new OrderItem();
             orderItem.setFood(cartItem.getFood());
             orderItem.setIngredients(cartItem.getIngredients());
             orderItem.setQuantity(cartItem.getQuantity());
             orderItem.setTotalPrice(cartItem.getTotalPrice());
+            orderItem.setAvailable(true);
 
             OrderItem savedOrderItem = orderItemRepository.save(orderItem);
             orderItems.add(savedOrderItem);
+
+
         }
+
         Long totalPrice = cartService.calculateCartTotals(cart);
 
         createdOrder.setItems(orderItems);
-        createdOrder.setTotalPrice(totalPrice);
+        createdOrder.setTotalPrice(cart.getTotal());
 
         Order savedOrder = orderRepository.save(createdOrder);
         restaurant.getOrders().add(savedOrder);
 
-        return createdOrder;
+        return savedOrder;
     }
 
     @Override
     public Order updateOrder(Long orderId, String orderStatus) throws Exception {
         Order order = findOrderById(orderId);
-        if(orderStatus.equals("OUT_FOR_DELIVERY")
+        if (orderStatus.equals("OUT_FOR_DELIVERY")
                 || orderStatus.equals("DELIVERED")
                 || orderStatus.equals("COMPLETED")
                 || orderStatus.equals("PENDING")) {
@@ -111,7 +114,7 @@ public class OrderServiceImp implements OrderService {
     @Override
     public List<Order> getRestaurantsOrders(Long restaurantId, String orderStatus) throws Exception {
         List<Order> orders = orderRepository.findByRestaurantId(restaurantId);
-        if(orderStatus!=null) {
+        if (orderStatus != null) {
             orders = orders.stream().filter(order ->
                     order.getOrderStatus().equals(orderStatus)).collect(Collectors.toList());
         }
@@ -124,7 +127,7 @@ public class OrderServiceImp implements OrderService {
 
         Optional<Order> optionalOrder = orderRepository.findById(orderId);
 
-        if(optionalOrder.isEmpty()) {
+        if (optionalOrder.isEmpty()) {
             throw new Exception("Order not found");
         }
         return optionalOrder.get();

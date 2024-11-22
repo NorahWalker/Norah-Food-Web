@@ -2,8 +2,33 @@ import React from 'react'
 import { Chip, IconButton } from '@mui/material'
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { removeCartItem, updateCartItem } from '../State/Cart/Action';
 
-export const CartItem = () => {
+export const CartItem = ({ item }) => {
+    const { auth, cart } = useSelector(store => store);
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
+
+    const handleUpdateCartItem = (value) => {
+        if (value === -1 && item.quantity === 1) {
+            handleRemoveCartItem()
+        }
+        const data = { cartItemId: item.id, quantity: item.quantity + value }
+        dispatch(updateCartItem({
+            data: data,
+            jwt: auth.jwt || jwt
+        }))
+
+    }
+
+    const handleRemoveCartItem = () => {
+        dispatch(removeCartItem({ cartItemId: item.id, jwt: auth.jwt || jwt }))
+
+    }
+
     return (
         <div className='px-5'>
             <div className='lg:flex items-center lg:space-x-5'>
@@ -11,7 +36,7 @@ export const CartItem = () => {
                 <div>
 
                     <img className='w-[5rem] h-[5rem] object-cover'
-                        src="https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg"
+                        src={item.food.images[0]}
                         alt="" />
 
                 </div>
@@ -20,13 +45,13 @@ export const CartItem = () => {
                         <p>Borgor</p>
                         <div className='flex justify-between items-center'>
                             <div className='flex items-center space-x-1'>
-                                <IconButton>
+                                <IconButton onClick={() => handleUpdateCartItem(-1)}>
                                     <RemoveCircleOutlineIcon />
                                 </IconButton>
                                 <div className='w-5 h-5 text-xs flex items-center justify-center'>
-                                    {5}
+                                    {item.quantity}
                                 </div>
-                                <IconButton>
+                                <IconButton onClick={() => handleUpdateCartItem(1)}>
                                     <AddCircleOutlineIcon />
                                 </IconButton>
                             </div>
@@ -34,11 +59,11 @@ export const CartItem = () => {
                         </div>
 
                     </div>
-                    <p>$20</p>
+                    <p>${item.totalPrice}</p>
                 </div>
             </div>
             <div className='pt-3 space-x-2'>
-                {[1, 1, 1,].map((item) => <Chip label={"Bread"} />)}
+                {item.ingredients.map((ingredient) => <Chip label={ingredient} />)}
             </div>
         </div>
     )

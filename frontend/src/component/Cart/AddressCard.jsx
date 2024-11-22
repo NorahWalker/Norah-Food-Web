@@ -12,7 +12,7 @@ export const AddressCard = ({ item, showButton, handleSelectAddress }) => {
                 <h1 className='font-semibold text-lg text-white'>Home</h1>
                 <p>Adu vjp/beobeobeo, TP.HCM</p>
                 {showButton &&
-                    (<Button variant='outlined' fullWWidth onClick={() => handleSelectAddress}>Select</Button>)}
+                    (<Button variant='outlined' fullWidth onClick={() => handleSelectAddress}>Select</Button>)}
             </div>
 
         </Card>

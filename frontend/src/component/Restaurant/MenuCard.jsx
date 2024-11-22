@@ -1,9 +1,9 @@
 import { Accordion, AccordionSummary, AccordionDetails, FormGroup, FormControlLabel, Checkbox, Button } from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import React from 'react'
+import React, { useState } from 'react'
 import { categorizeIngredients } from '../util/categorizeIngredients';
-
-
+import { useDispatch } from 'react-redux';
+import { addItemToCart } from '../State/Cart/Action';
 
 
 const ingredients = [
@@ -19,9 +19,33 @@ const ingredients = [
 
 
 const MenuCard = ({ item }) => {
-    const handleCheckBoxChange = (value) => {
-        console.log("value")
+    const [selectedIngredients, setSelectedIngredients] = useState([]);
+    const dispatch = useDispatch();
+
+    const handleCheckBoxChange = (itemName) => {
+        console.log("value", itemName)
+        if (selectedIngredients.includes(itemName)) {
+            setSelectedIngredients(selectedIngredients.filter((item) => item !== itemName))
+        } else {
+            setSelectedIngredients([...selectedIngredients, itemName])
+        }
+    };
+
+    const handleAddToCart = (e) => {
+        e.preventDefault()
+        const reqData = {
+            token: localStorage.getItem("jwt"),
+            cartItem: {
+                foodId: item.id,
+                quantity: 1,
+                ingredients: selectedIngredients,
+            }
+        }
+        dispatch(addItemToCart(reqData))
+        console.log("reqData", reqData)
     }
+
+
 
     return (
         <Accordion>
@@ -44,7 +68,7 @@ const MenuCard = ({ item }) => {
                 </div>
             </AccordionSummary>
             <AccordionDetails>
-                <form>
+                <form onSubmit={handleAddToCart}>
                     <div className='flex gap-5 flex-wrap'>
                         {
                             Object.keys(categorizeIngredients(item.ingredients)).map((category) =>
@@ -53,12 +77,12 @@ const MenuCard = ({ item }) => {
                                     <FormGroup>
                                         {categorizeIngredients(item.ingredients)[category].map((item) =>
                                             <FormControlLabel
-                                                key={item.name}
+                                                key={item.id}
                                                 control={
-                                                <Checkbox
-                                                    onChange={() =>
-                                                        handleCheckBoxChange(item)} />} 
-                                                        label={item.name} />)}
+                                                    <Checkbox
+                                                        onChange={() =>
+                                                            handleCheckBoxChange(item.name)} />}
+                                                label={item.name} />)}
 
                                     </FormGroup>
                                 </div>

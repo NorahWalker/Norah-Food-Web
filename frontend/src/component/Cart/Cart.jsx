@@ -4,6 +4,8 @@ import { CartItem } from './CartItem'
 import { AddressCard } from './AddressCard'
 import AddLocationAltIcon from '@mui/icons-material/AddLocationAlt';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
+import { useSelector, useDispatch } from 'react-redux';
+import { createOrder } from '../State/Order/Action';
 // import * as Yup from "yup"
 
 
@@ -21,7 +23,7 @@ export const style = {
 
 const initialValues = {
     streetAddress: "",
-    postalcode: "",
+    postalCode: "",
     city: ""
 };
 
@@ -31,14 +33,30 @@ const initialValues = {
 //     city: Yup.string().required("City address is required")
 // })
 
-const items = [1, 1]
 
 const Cart = () => {
     const createOrderUsingSelectedAddress = () => { }
     const handleOpenAddressModal = () => setOpen(true);
     const [open, setOpen] = React.useState(false);
+    const { cart, auth } = useSelector(store => store)
+    const dispatch = useDispatch()
+
     const handleClose = () => setOpen(false);
     const handleSubmit = (value) => {
+        const data = {
+            jwt: localStorage.getItem("jwt"),
+            order: {
+                restaurantId: cart.cartItems[0].food?.restaurant.id,
+                deliveryAddress: {
+                    fullName: auth.user?.fullName,
+                    streetAddress: value.streetAddress,
+                    postalCode: value.postalcode,
+                    city: value.city,
+                    country: "Vietnam"
+                }
+            }
+        }
+        dispatch(createOrder(data))
         console.log("form value", value)
     }
 
@@ -48,7 +66,7 @@ const Cart = () => {
 
                 <section className='lg:w-[30%] space-y-6 lg:min-h-screen pt-10'>
 
-                    {items.map(() => <CartItem />)}
+                    {cart.cartItems.map((item) => <CartItem item={item} />)}
 
                     <Divider />
                     <div className='billDetails px-5 text-sm'>
@@ -57,7 +75,7 @@ const Cart = () => {
 
                             <div className='flex justify-between text-gray-400'>
                                 <p>Item Total</p>
-                                <p>$40</p>
+                                <p>${cart.cart?.total || 0}</p>
                             </div>
 
                             <div className='flex justify-between text-gray-400'>
@@ -73,7 +91,7 @@ const Cart = () => {
                         </div>
                         <div className='flex justify-between text-gray-400'>
                             <p>Total Pay</p>
-                            <p>$52</p>
+                            <p>${cart.cart?.total + 2 + 10 || 0}</p>
                         </div>
                     </div>
                 </section>
@@ -95,7 +113,7 @@ const Cart = () => {
                                     <h1 className='font-semibold text-lg text-white'>Add new address</h1>
 
 
-                                    <Button variant='outlined' fullWWidth onClick={handleOpenAddressModal}>Add</Button>
+                                    <Button variant='outlined' fullWidth onClick={handleOpenAddressModal}>Add</Button>
                                 </div>
 
                             </Card>

@@ -29,21 +29,30 @@ const cartReducer = (state = initialState, action) => {
                 cartItems: action.payload.items,
             };
 
-        case actionTypes.ADD_ITEM_TO_CART_SUCCESS:
-            return {
-                ...state,
-                loading: false,
-                cartItems: [...state.cartItems, action.payload],
-            };
-
-        case actionTypes.UPDATE_CART_ITEM_SUCCESS:
-            return {
-                ...state,
-                loading: false,
-                cartItems: state.cartItems.map((item) =>
+            case actionTypes.ADD_ITEM_TO_CART_SUCCESS:
+                return {
+                    ...state,
+                    loading: false,
+                    cartItems: [...state.cartItems, action.payload],
+                    cart: {
+                        ...state.cart,
+                        total: state.cart.total + action.payload.totalPrice
+                    }
+                };
+            
+            case actionTypes.UPDATE_CART_ITEM_SUCCESS:
+                const updatedCartItems = state.cartItems.map((item) =>
                     item.id === action.payload.id ? action.payload : item
-                ),
-            };
+                );
+                return {
+                    ...state,
+                    loading: false,
+                    cartItems: updatedCartItems,
+                    cart: {
+                        ...state.cart,
+                        total: updatedCartItems.reduce((acc, item) => acc + item.totalPrice, 0)
+                    }
+                };
 
         case actionTypes.REMOVE_CART_ITEM_SUCCESS:
             return {

@@ -15,6 +15,7 @@ public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    private boolean available = true;
 
     @ManyToOne
     private Food food;

@@ -88,7 +88,7 @@ const RestaurantDetails = () => {
                         <Grid item xs={12} lg={6}>
 
                             <img className="w-full h-[40vh] object-cover"
-                                src="https://r4.wallpaperflare.com/wallpaper/234/543/684/food-pizza-wallpaper-18e67da860d05c78a00c11ce4872243a.jpg"
+                                src={restaurant.restaurant?.images[2]}
                                 alt="" />
 
                         </Grid>
@@ -153,7 +153,7 @@ const RestaurantDetails = () => {
                                     
                                     {restaurant.categories.map((item) =>
                                     (<FormControlLabel
-                                        key={item}
+                                        key={item.id}
                                         value={item.name}
                                         control={<Radio />}
                                         label={item.name}

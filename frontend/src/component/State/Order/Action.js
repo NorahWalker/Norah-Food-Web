@@ -1,4 +1,5 @@
-import { api } from "../../../config/api";
+
+import { api } from "../../Config/api";
 import { CREATE_ORDER_REQUEST, CREATE_ORDER_SUCCESS, CREATE_ORDER_FAILURE, GET_USERS_ORDERS_REQUEST, GET_USERS_ORDERS_SUCCESS, GET_USERS_ORDERS_FAILURE } from "./ActionType";
 
 
@@ -29,7 +30,7 @@ export const getUsersOrders = (jwt) => {
     return async (dispatch) => {
         dispatch({ type: GET_USERS_ORDERS_REQUEST });
         try {
-            const { data } = await api.get(`/api/order/user`, reqData.order, {
+            const { data } = await api.get(`/api/order/user`, {
                 headers: {
                     Authorization: `Bearer ${jwt}`,
                 },

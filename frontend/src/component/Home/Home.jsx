@@ -5,7 +5,7 @@ import RestaurantCard from '../Restaurant/RestaurantCard'
 import { getAllRestaurantsAction } from '../State/Restaurant/Action'
 import { useDispatch, useSelector } from 'react-redux'
 import { useEffect } from 'react'
-
+import { findCart } from '../State/Cart/Action'
 const restaurants = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 const Home = () => {
     const dispatch = useDispatch()
@@ -15,6 +15,7 @@ const Home = () => {
 
     useEffect(() => {
         dispatch(getAllRestaurantsAction(jwt))
+        
     }, [])
 
 
