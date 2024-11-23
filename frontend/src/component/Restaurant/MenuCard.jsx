@@ -32,7 +32,7 @@ const MenuCard = ({ item }) => {
     };
 
     const handleAddToCart = (e) => {
-        e.preventDefault()
+        e.preventDefault();
         const reqData = {
             token: localStorage.getItem("jwt"),
             cartItem: {
