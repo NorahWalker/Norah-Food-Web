@@ -12,20 +12,20 @@ export const topMeel=[
         title:"Sandwich"
     },
     {
-        image:"https://i.ytimg.com/vi/7NruFXLqOi8/maxresdefault.jpg",
-        title:"Minecraft"
+        image:"https://i.ytimg.com/vi/2DZT0ZK_kzY/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDDw6-e6KohLx4J1iywuiYctt31aw",
+        title:"Fied Chicken"
     },
     {
-        image:"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/156cfb475b2a74294bd2b270dfbf6f122e1793b0-1920x1080.jpg?auto=webp&disable=upscale&height=630&width=1200&crop=1200:630",
-        title:"Chamber"
+        image:"https://img.tastykitchen.vn/resize/764x-/2021/04/15/ha-cao-1-15fb.jpg",
+        title:"Dumplings"
     },
     {
-        image:"https://thanhnien.mediacdn.vn/Uploaded/khuongduy/2018_12_17/zsm-baitang-openbeta-01_NUSE.jpg?width=500",
-        title:"ZingSpeed"
+        image:"https://images.pexels.com/photos/6413618/pexels-photo-6413618.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+        title:"Boba tea"
     },
     {
         image:"https://images.pexels.com/photos/434295/pexels-photo-434295.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-        title:"Sinh Tố"
+        title:"Smoothie"
     }
 
 ]

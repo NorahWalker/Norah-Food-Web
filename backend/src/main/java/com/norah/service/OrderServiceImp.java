@@ -33,7 +33,6 @@ public class OrderServiceImp implements OrderService {
     @Autowired
     private CartService cartService;
 
-
     @Override
     public Order createOrder(OrderRequest order, User user) throws Exception {
 
@@ -70,13 +69,13 @@ public class OrderServiceImp implements OrderService {
             OrderItem savedOrderItem = orderItemRepository.save(orderItem);
             orderItems.add(savedOrderItem);
 
-
         }
 
         Long totalPrice = cartService.calculateCartTotals(cart);
+        Long totalWithFees = totalPrice + 2L + 10L; 
 
         createdOrder.setItems(orderItems);
-        createdOrder.setTotalPrice(cart.getTotal());
+        createdOrder.setTotalPrice(totalWithFees);
 
         Order savedOrder = orderRepository.save(createdOrder);
         restaurant.getOrders().add(savedOrder);
@@ -115,8 +114,8 @@ public class OrderServiceImp implements OrderService {
     public List<Order> getRestaurantsOrders(Long restaurantId, String orderStatus) throws Exception {
         List<Order> orders = orderRepository.findByRestaurantId(restaurantId);
         if (orderStatus != null) {
-            orders = orders.stream().filter(order ->
-                    order.getOrderStatus().equals(orderStatus)).collect(Collectors.toList());
+            orders = orders.stream().filter(order -> order.getOrderStatus().equals(orderStatus))
+                    .collect(Collectors.toList());
         }
 
         return orders;
