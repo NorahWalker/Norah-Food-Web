@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getUser } from './component/State/Authentication/Action';
 import { useEffect } from 'react';
 import { findCart } from './component/State/Cart/Action';
+import Routers from './component/Routers/Routers';
 
 function App() {
 
@@ -30,7 +31,7 @@ function App() {
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
-      <CustomerRoute />
+      <Routers />
     </ThemeProvider>
   );
 }

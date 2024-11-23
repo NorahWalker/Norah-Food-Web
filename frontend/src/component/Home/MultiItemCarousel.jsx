@@ -1,7 +1,7 @@
 import React from 'react'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { topMeel } from './topMeel';
+import { topMeals } from './topMeals';
 import CarouselItem from './CarouselItem';
 import Slider from 'react-slick';
 
@@ -19,7 +19,7 @@ const MultiItemCarousel = () => {
   return (
     <div>
         <Slider {...settings}>
-            {topMeel.map((item)=>(
+            {topMeals.map((item)=>(
                 <CarouselItem image={item.image} title={item.title}/>
             ))}
         </Slider>

@@ -1,4 +1,4 @@
-export const topMeel=[
+export const topMeals=[
     {
         image:"https://cdn.pixabay.com/photo/2017/12/10/14/47/pizza-3010062_1280.jpg",
         title:"Pizza"
@@ -13,7 +13,7 @@ export const topMeel=[
     },
     {
         image:"https://i.ytimg.com/vi/2DZT0ZK_kzY/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDDw6-e6KohLx4J1iywuiYctt31aw",
-        title:"Fied Chicken"
+        title:"Fried Chicken"
     },
     {
         image:"https://img.tastykitchen.vn/resize/764x-/2021/04/15/ha-cao-1-15fb.jpg",
