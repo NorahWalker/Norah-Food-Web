@@ -1,10 +1,14 @@
 import { Button, TextField } from '@mui/material'
 import React, { useState } from 'react'
+import { createIngredientCategory } from '../../component/State/Ingredients/Action'
+import { useDispatch } from 'react-redux';
 
 export const CreateIngredientsCategoryForm = () => {
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
     const [formData, setFormData] = useState({ name: ""})
-    const handleSubmit = () => {
-
+    const handleSubmit = (e) => {
+        e.preventDefault();
         const data = {
             name: formData.categoryName,
             restaurantId: {
@@ -12,6 +16,7 @@ export const CreateIngredientsCategoryForm = () => {
             }
         }
         console.log(formData)
+        dispatch(createIngredientCategory({jwt, data:formData}))
 
     }
     const handleInputChange = (e) => {

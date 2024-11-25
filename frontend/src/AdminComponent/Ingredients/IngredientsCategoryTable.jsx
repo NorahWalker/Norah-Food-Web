@@ -1,8 +1,10 @@
 import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, IconButton, Modal } from '@mui/material'
-import React from 'react'
+import React, { useEffect } from 'react'
 import CreateIcon from '@mui/icons-material/Create';
 import { Delete } from '@mui/icons-material';
 import { CreateIngredientsCategoryForm } from './CreateIngredientsCategoryForm';
+import { useDispatch, useSelector } from 'react-redux';
+import { getIngredientCategory } from '../../component/State/Ingredients/Action';
 
 
 const orders = [1, 1, 1, 1, 1, 1]
@@ -24,6 +26,13 @@ export const IngredientsCategoryTable = () => {
     const [open, setOpen] = React.useState(false);
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
+    const { restaurant } = useSelector(store => store)
+
+    useEffect(() => {
+        dispatch(getIngredientCategory({id: restaurant.userRestaurant.id, jwt}))
+    }, [])
 
     return (
         <Box>
@@ -54,7 +63,7 @@ export const IngredientsCategoryTable = () => {
                                     </TableCell>
                                     <TableCell align="right">{"name"}</TableCell>
 
-                                  
+
                                 </TableRow>
                             ))}
                         </TableBody>
@@ -69,7 +78,7 @@ export const IngredientsCategoryTable = () => {
                 aria-describedby="modal-modal-description"
             >
                 <Box sx={style}>
-                <CreateIngredientsCategoryForm/>
+                    <CreateIngredientsCategoryForm />
                 </Box>
 
             </Modal>

@@ -4,7 +4,9 @@ import { Button, CircularProgress, Grid, IconButton, TextField } from '@mui/mate
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
 import { uploadImageToCloudinary } from '../util/UploadToCloudinary';
-
+import { useDispatch } from 'react-redux';
+import { createRestaurant } from '../../component/State/Restaurant/Action';
+import { useNavigate } from 'react-router-dom';
 
 const initialValues = {
   name: "",
@@ -15,7 +17,7 @@ const initialValues = {
   postalCode: "",
   country: "",
   email: "",
-  mobile: "",
+  phone: "",
   facebook: "",
   instagram: "",
   openingHours: "Mon-Sun : 10:00 AM - 10:00 PM",
@@ -23,7 +25,11 @@ const initialValues = {
 }
 
 export const CreateRestaurantForm = () => {
-  const [uploadImage, setUploadImage] = useState(false)
+  const dispatch = useDispatch();
+  const jwt = localStorage.getItem("jwt");
+  const [uploadImage, setUploadImage] = useState(false);
+
+
   const formik = useFormik({
     initialValues,
     onSubmit: (values) => {
@@ -31,8 +37,6 @@ export const CreateRestaurantForm = () => {
         name: values.name,
         description: values.description,
         cuisineType: values.cuisineType,
-        openingHours: values.openingHours,
-
         address: {
           streetAddress: values.streetAddress,
           city: values.city,
@@ -40,17 +44,18 @@ export const CreateRestaurantForm = () => {
           country: values.country
         },
 
-        contact: {
+        contactInformation: {
           instagram: values.instagram,
           facebook: values.facebook,
           email: values.email,
-          mobile: values.mobile,
+          phone: values.phone,
         },
 
         openingHours: values.openingHours,
         images: values.images
       }
       console.log("data-----", data);
+      dispatch(createRestaurant({data, token: jwt}));
     }
   })
   const handleImageChange = async (e) => {
@@ -219,12 +224,12 @@ export const CreateRestaurantForm = () => {
             </Grid>
             <Grid item xs={12} lg={6}>
               <TextField fullWidth
-                id="mobile"
-                name="mobile"
-                label="Mobile"
+                id="phone"
+                name="phone"
+                label="Phone"
                 variant="outlined"
                 onChange={formik.handleChange}
-                value={formik.values.mobile}
+                value={formik.values.phone}
               />
 
             </Grid>

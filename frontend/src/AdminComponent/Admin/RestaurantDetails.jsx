@@ -2,29 +2,40 @@ import React from 'react'
 import { Button, Card, CardContent, CardHeader, Grid } from '@mui/material'
 import InstagramIcon from '@mui/icons-material/Instagram';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateRestaurantStatus } from '../../component/State/Restaurant/Action';
 
 
 
 export const RestaurantDetails = () => {
+  const { restaurant } = useSelector((store) => store);
+  const dispatch = useDispatch();
+
+  
 
   const handleRestaurantStatus = () => {
-
+    dispatch(updateRestaurantStatus({
+      restaurantId: restaurant.userRestaurant.id,
+      jwt: localStorage.getItem("jwt")
+    }))
   }
 
   return (
     <div className='lg:px-20 px-5'>
       <div className='py-5 flex justify-center items-center gap-5'>
 
-        <h1 className='text-2xl lg:text-7xl text-center font-bold p-5'>Food foot phut</h1>
+        <h1 className='text-2xl lg:text-7xl text-center font-bold p-5'>
+          {restaurant.userRestaurant?.name}
+        </h1>
 
         <div>
           <Button
-            color={true ? "primary" : "error"}
+            color={!restaurant.userRestaurant?.open ? "primary" : "error"}
             className='py-[1rem] px-[2rem]'
             variant='contained'
             onClick={handleRestaurantStatus}
             size='large'>
-            {true ? "close" : "open"}
+            {restaurant.userRestaurant?.open ? "close" : "open"}
           </Button>
         </div>
 
@@ -41,7 +52,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Owner</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.owner.fullName}
                   </p>
                 </div>
 
@@ -49,7 +60,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Restaurant Name</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.name}
                   </p>
                 </div>
 
@@ -57,7 +68,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Cuisine Type</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.cuisineType}
                   </p>
                 </div>
 
@@ -65,14 +76,14 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Opening Hours</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.openingHours}
                   </p>
                 </div>
 
                 <div className='flex'>
                   <p className='w-48'>Status</p>
                   <p className="text-gray-400">
-                    {true ? <span className='px-5 py-2 rounded-full bg-green-400 text-gray-950'>Open</span> :
+                    {restaurant.userRestaurant?.open ? <span className='px-5 py-2 rounded-full bg-green-400 text-gray-950'>Open</span> :
                       <span className='px-5 py-2 rounded-full bg-red-400 text-gray-50'>Closed</span>}
                   </p>
                 </div>
@@ -138,15 +149,15 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Email</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.contactInformation.email}
                   </p>
                 </div>
 
                 <div className='flex'>
-                  <p className='w-48'>Mobile</p>
+                  <p className='w-48'>Phone</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.contactInformation.phone}
                   </p>
                 </div>
 
@@ -154,24 +165,24 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Social</p>
                   <div className='flex text-gray-400 items-center pb-3 gap-2'>
                     <span className='pr-5'>-</span>
-                    <a href="/"></a>
+                    <a href={restaurant.userRestaurant?.contactInformation.facebook}></a>
                     <InstagramIcon sx={{ fontSize: "3rem" }} />
-                    <a href="/"></a>
+                    <a href={restaurant.userRestaurant?.contactInformation.instagram}></a>
                     <FacebookIcon sx={{ fontSize: "3rem" }} />
 
                   </div>
                 </div>
 
-            </div>
-          </CardContent>
-        </Card>
+              </div>
+            </CardContent>
+          </Card>
+
+        </Grid>
 
       </Grid>
 
-    </Grid>
 
 
-      
     </div >
   )
 }

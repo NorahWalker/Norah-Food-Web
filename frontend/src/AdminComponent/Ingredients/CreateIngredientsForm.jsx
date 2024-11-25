@@ -1,10 +1,13 @@
 import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material'
 import React, { useState } from 'react'
+import { useDispatch } from 'react-redux';
+import { createIngredientCategory } from '../../component/State/Ingredients/Action';
+
 
 export const CreateIngredientsForm = () => {
     const [formData, setFormData] = useState({ name: "", ingredientsCategoryId: "" })
-    const handleSubmit = () => {
-
+    const handleSubmit = (e) => {
+        e.preventDefault(); 
         const data = {
             name: formData.ingredientName,
             ingredientsCategoryId: {
@@ -12,6 +15,7 @@ export const CreateIngredientsForm = () => {
             }
         }
         console.log(data)
+        
 
     }
     const handleInputChange = (e) => {

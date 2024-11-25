@@ -14,6 +14,7 @@ import { getUser } from './component/State/Authentication/Action';
 import { useEffect } from 'react';
 import { findCart } from './component/State/Cart/Action';
 import Routers from './component/Routers/Routers';
+import { getRestaurantByUserId } from './component/State/Restaurant/Action';
 
 function App() {
 
@@ -23,10 +24,12 @@ function App() {
 
   useEffect(() => {
     dispatch(getUser(auth.jwt || jwt));
-
     dispatch(findCart(jwt));
-
   }, [auth.jwt]);
+
+  useEffect(() => {
+    dispatch(getRestaurantByUserId(auth.jwt || jwt));
+  }, [auth.user])
 
   return (
     <ThemeProvider theme={darkTheme}>

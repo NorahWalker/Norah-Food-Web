@@ -1,3 +1,4 @@
+
 import { api } from "../../Config/api";
 import {
     GET_RESTAURANT_BY_ID_FAILURE,
@@ -52,6 +53,7 @@ import {
     GET_RESTAURANTS_EVENTS_REQUEST,
     GET_RESTAURANTS_EVENTS_SUCCESS
 } from "./ActionType"
+
 
 export const getAllRestaurantsAction = (token) => {
     return async (dispatch) => {
@@ -116,8 +118,8 @@ export const createRestaurant = (reqData) => {
                     Authorization: `Bearer ${reqData.token}`,
                 },
             });
-            dispatch({ type: CREATE_RESTAURANT_SUCCESS });
-            console.log("create restaurant", data);
+            dispatch({ type: CREATE_RESTAURANT_SUCCESS, payload: data  });
+            console.log("created restaurant", data);
         } catch (error) {
             console.log("error", error);
             dispatch({ type: CREATE_RESTAURANT_FAILURE, payload: error });
@@ -165,7 +167,7 @@ export const updateRestaurantStatus = ({ restaurantId, jwt }) => {
     return async (dispatch) => {
         dispatch({ type: UPDATE_RESTAURANT_STATUS_REQUEST });
         try {
-            const res = await api.delete(`/api/admin/restaurants/${restaurantId}/status`, {},
+            const res = await api.put(`/api/admin/restaurants/${restaurantId}/status`, {},
                 {
                     headers: {
                         Authorization: `Bearer ${jwt}`,

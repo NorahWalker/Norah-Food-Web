@@ -1,4 +1,5 @@
-import { api } from "../../../config/api.js";
+
+import { api } from "../../Config/api.js";
 import { GET_RESTAURANT_ORDERS_FAILURE, GET_RESTAURANT_ORDERS_REQUEST, GET_RESTAURANT_ORDERS_SUCCESS, UPDATE_ORDER_STATUS_FAILURE, UPDATE_ORDER_STATUS_REQUEST, UPDATE_ORDER_STATUS_SUCCESS } from "./ActionType.js";
 
 

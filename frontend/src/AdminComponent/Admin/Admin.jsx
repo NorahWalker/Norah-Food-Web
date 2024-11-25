@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { AdminSideBar } from './AdminSideBar'
 import { Route, Routes } from 'react-router-dom'
 import { RestaurantDashboard } from '../Dashboard/Dashboard'
@@ -9,11 +9,28 @@ import { FoodCategory } from '../FoodCategory/FoodCategory'
 import { Ingredients } from '../Ingredients/Ingredients'
 import { RestaurantDetails } from '../Admin/RestaurantDetails'
 import { CreateMenuForm } from '../Menu/CreateMenuForm'
+import { useDispatch, useSelector } from 'react-redux'
+import { getRestaurantsCategory } from '../../component/State/Restaurant/Action'
+import { fetchRestaurantOrders } from '../../component/State/Restaurant Order/Action'
+
 
 export const Admin = () => {
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
+    const { restaurant } = useSelector(store => store)
     const handleClose = () => {
 
     }
+
+    useEffect(() => {
+        dispatch(getRestaurantsCategory({ jwt, restaurantId: restaurant.userRestaurant?.id }))
+
+        dispatch(fetchRestaurantOrders({
+            jwt,
+            restaurantId: restaurant.userRestaurant?.id
+        }))
+
+    }, [])
 
     return (
         <div>
