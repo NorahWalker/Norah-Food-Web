@@ -64,7 +64,20 @@ export const getUser = (jwt) => async (dispatch) => {
     }
 }
 
-export const addToFavorite = ({jwt, restaurantId}) => async (dispatch) => {
+export const getUserAddress = (jwt) => async (dispatch) => {
+    try {
+        const { data } = await api.get(`/api/addresses/user`, {
+            headers: {
+                Authorization: `Bearer ${jwt}`
+            }
+        });
+        dispatch({ type: "GET_USER_ADDRESS_SUCCESS", payload: data });
+    } catch (error) {
+        console.log("Error", error);
+    }
+};
+
+export const addToFavorite = ({ jwt, restaurantId }) => async (dispatch) => {
     dispatch({ type: ADD_TO_FAVORITE_REQUEST });
     try {
         const { data } = await api.put(`${API_URL}/api/restaurants/${restaurantId}/add-favourites`, {}, {

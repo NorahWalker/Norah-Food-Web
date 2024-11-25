@@ -4,7 +4,6 @@ import { Route, Routes } from 'react-router-dom'
 import { RestaurantDashboard } from '../Dashboard/Dashboard'
 import { Orders } from '../Orders/Orders'
 import { Menu } from '../Menu/Menu'
-import { Events } from '../Events/Events'
 import { FoodCategory } from '../FoodCategory/FoodCategory'
 import { Ingredients } from '../Ingredients/Ingredients'
 import { RestaurantDetails } from '../Admin/RestaurantDetails'
@@ -46,7 +45,6 @@ export const Admin = () => {
                         <Route path='/menu' element={<Menu />} />
                         <Route path='/category' element={<FoodCategory />} />
                         <Route path='/ingredients' element={<Ingredients />} />
-                        <Route path='/events' element={<Events />} />
                         <Route path='/details' element={<RestaurantDetails />} />
                         <Route path='/add-menu' element={<CreateMenuForm />} />
                     </Routes>

@@ -27,7 +27,6 @@ public class RestaurantServiceImp implements RestaurantService {
     @Autowired
     private UserRepository userRepository;
 
-
     @Override
     public Restaurant createRestaurant(CreateRestaurantRequest req, User user) {
 
@@ -52,13 +51,13 @@ public class RestaurantServiceImp implements RestaurantService {
 
         Restaurant restaurant = findRestaurantById(restaurantId);
 
-        if(restaurant.getCuisineType()!=null) {
+        if (restaurant.getCuisineType() != null) {
             restaurant.setCuisineType(updatedRestaurant.getCuisineType());
         }
-        if(restaurant.getDescription()!=null) {
+        if (restaurant.getDescription() != null) {
             restaurant.setDescription(updatedRestaurant.getDescription());
         }
-        if(restaurant.getName()!=null) {
+        if (restaurant.getName() != null) {
             restaurant.setName(updatedRestaurant.getName());
         }
         return restaurantRepository.save(restaurant);
@@ -87,7 +86,7 @@ public class RestaurantServiceImp implements RestaurantService {
     public Restaurant findRestaurantById(Long id) throws Exception {
         Optional<Restaurant> opt = restaurantRepository.findById(id);
 
-        if(opt.isEmpty()) {
+        if (opt.isEmpty()) {
             throw new Exception("Restaurant not found with this id" + id);
         }
         return opt.get();
@@ -96,7 +95,7 @@ public class RestaurantServiceImp implements RestaurantService {
     @Override
     public Restaurant getRestaurantByUserId(Long userId) throws Exception {
         Restaurant restaurant = restaurantRepository.findByOwnerId(userId);
-        if(restaurant == null) {
+        if (restaurant == null) {
             throw new Exception("Restaurant not found with this owner id" + userId);
         }
         return restaurant;
@@ -129,6 +128,7 @@ public class RestaurantServiceImp implements RestaurantService {
         userRepository.save(user);
         return dto;
     }
+
 
     @Override
     public Restaurant updateRestaurantStatus(Long id) throws Exception {

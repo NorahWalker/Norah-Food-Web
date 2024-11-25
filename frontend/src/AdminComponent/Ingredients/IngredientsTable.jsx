@@ -1,8 +1,10 @@
-import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, IconButton, Modal } from '@mui/material'
-import React from 'react'
+import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, IconButton, Modal, Button } from '@mui/material'
+import React, { useEffect } from 'react'
 import CreateIcon from '@mui/icons-material/Create';
 import { Delete } from '@mui/icons-material';
 import { CreateIngredientsForm } from './CreateIngredientsForm';
+import { useDispatch, useSelector } from 'react-redux';
+import { getIngredientsOfRestaurant, updateStockOfIngredient } from '../../component/State/Ingredients/Action';
 
 
 const orders = [1, 1, 1, 1, 1, 1]
@@ -20,10 +22,21 @@ const style = {
 };
 
 export const IngredientsTable = () => {
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
+    const { restaurant, ingredients } = useSelector(store => store)
 
     const [open, setOpen] = React.useState(false);
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
+
+    useEffect(() => {
+        dispatch(getIngredientsOfRestaurant({ id: restaurant.userRestaurant.id, jwt }))
+    }, [])
+
+    const handleUpdateStock = (id) => {
+        dispatch(updateStockOfIngredient({ id, jwt }))
+    }
 
     return (
         <Box>
@@ -46,22 +59,24 @@ export const IngredientsTable = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {orders.map((row) => (
+                            {ingredients.ingredients.map((item) => (
                                 <TableRow
-                                    key={row.name}
+                                    key={item.name}
                                     sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                                 >
                                     <TableCell component="th" scope="row">
-                                        {1}
+                                        {item.id}
                                     </TableCell>
-                                    <TableCell align="right">{"image"}</TableCell>
-                             
-                                    <TableCell align="right">{"$99"}</TableCell>
-                                    <TableCell align="right">{"borgor"}</TableCell>
-                                  
+                                    <TableCell align="right">{item.name}</TableCell>
+
+                                    <TableCell align="right">{item.category.name}</TableCell>
+                                    <TableCell align="right">
+                                        <Button onClick={() => handleUpdateStock(item.id)}>{item.inStock ? "in_stock" : "out_of_stock"}</Button>
+                                    </TableCell>
+
                                 </TableRow>
                             ))}
-                        </TableBody>
+                        </TableBody> 
                     </Table>
                 </TableContainer>
             </Card>
@@ -73,7 +88,7 @@ export const IngredientsTable = () => {
                 aria-describedby="modal-modal-description"
             >
                 <Box sx={style}>
-                <CreateIngredientsForm/>
+                    <CreateIngredientsForm />
                 </Box>
 
             </Modal>

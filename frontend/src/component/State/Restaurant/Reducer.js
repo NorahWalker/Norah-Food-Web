@@ -6,8 +6,6 @@ const initialState = {
     restaurant: null,
     loading: false,
     error: null,
-    events: [],
-    restaurantsEvents: [],
     categories: [],
 };
 
@@ -51,8 +49,9 @@ const restaurantReducer = (state = initialState, action) => {
             };
 
         case actionTypes.GET_RESTAURANT_BY_USER_ID_SUCCESS:
+        case actionTypes.UPDATE_RESTAURANT_SUCCESS:    
         case actionTypes.UPDATE_RESTAURANT_STATUS_SUCCESS:
-        case actionTypes.UPDATE_RESTAURANT_SUCCESS:
+        
             return {
                 ...state,
                 loading: false,

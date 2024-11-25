@@ -100,20 +100,20 @@ const Cart = () => {
                     <div>
 
                         <h1 className='text-center font-semibold text-2xl py-10'>
-                            Choose your delivery address
+                            Please enter your delivery address
                         </h1>
 
                         <div className='flex gap-5 flex-wrap justify-center'>
-                            {[1, 1, 1, 1].map((item) => (<AddressCard handleSelectAddress={createOrderUsingSelectedAddress}
-                                item={item} showButton={true} />))}
+                            {/* {[1, 1, 1, 1].map((item) => (<AddressCard handleSelectAddress={createOrderUsingSelectedAddress}
+                                item={item} showButton={true} />))} */}
 
                             <Card className="flex gap-5 w-64 p-5">
                                 <AddLocationAltIcon />
                                 <div className='space-y-3 text-gray-500'>
-                                    <h1 className='font-semibold text-lg text-white'>Add new address</h1>
+                                    <h1 className='font-semibold text-lg text-white'>Enter your address</h1>
 
 
-                                    <Button variant='outlined' fullWidth onClick={handleOpenAddressModal}>Add</Button>
+                                    <Button variant='outlined' fullWidth onClick={handleOpenAddressModal}>Type here</Button>
                                 </div>
 
                             </Card>

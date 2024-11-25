@@ -7,5 +7,6 @@ import lombok.Data;
 public class OrderRequest {
 
     private Long restaurantId;
+    private Long totalAmount;
     private Address deliveryAddress;
 }

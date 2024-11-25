@@ -47,7 +47,7 @@ const menuItemReducer = (state = initialState, action) => {
                 ...state,
                 loading: false,
                 menuItems: state.menuItems.filter(
-                    (menuItem) => menuItem._id !== action.payload),
+                    (menuItem) => menuItem.id !== action.payload),
             };
 
         case actionTypes.UPDATE_MENU_ITEMS_AVAIBILITY_SUCCESS:
@@ -56,7 +56,7 @@ const menuItemReducer = (state = initialState, action) => {
                 ...state,
                 loading: false,
                 menuItems: state.menuItems.map(
-                    (menuItem) => menuItem._id === action.payload.id ? action.payload : menuItem
+                    (menuItem) => menuItem.id === action.payload.id ? action.payload : menuItem
                 ),
                 message: action.payload.message
             };

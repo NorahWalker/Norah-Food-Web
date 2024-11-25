@@ -28,7 +28,7 @@ export const IngredientsCategoryTable = () => {
     const handleClose = () => setOpen(false);
     const dispatch = useDispatch();
     const jwt = localStorage.getItem("jwt");
-    const { restaurant } = useSelector(store => store)
+    const { restaurant, ingredients } = useSelector(store => store)
 
     useEffect(() => {
         dispatch(getIngredientCategory({id: restaurant.userRestaurant.id, jwt}))
@@ -53,15 +53,15 @@ export const IngredientsCategoryTable = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {orders.map((row) => (
+                            {ingredients.category.map((item) => (
                                 <TableRow
-                                    key={row.name}
+                                    key={item.name}
                                     sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                                 >
                                     <TableCell component="th" scope="row">
-                                        {1}
+                                        {item.id}
                                     </TableCell>
-                                    <TableCell align="right">{"name"}</TableCell>
+                                    <TableCell align="right">{item.name}</TableCell>
 
 
                                 </TableRow>

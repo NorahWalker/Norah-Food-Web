@@ -71,14 +71,12 @@ public class OrderServiceImp implements OrderService {
 
         }
 
-        Long totalPrice = cartService.calculateCartTotals(cart);
-        Long totalWithFees = totalPrice + 2L + 10L; 
-
         createdOrder.setItems(orderItems);
-        createdOrder.setTotalPrice(totalWithFees);
+        createdOrder.setTotalPrice(order.getTotalAmount());
 
         Order savedOrder = orderRepository.save(createdOrder);
         restaurant.getOrders().add(savedOrder);
+        
 
         return savedOrder;
     }

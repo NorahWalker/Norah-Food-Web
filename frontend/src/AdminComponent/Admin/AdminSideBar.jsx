@@ -3,7 +3,6 @@ import React from 'react'
 import ShopTwoIcon from '@mui/icons-material/ShopTwo';
 import CategoryIcon from '@mui/icons-material/Category';
 import FastfoodIcon from '@mui/icons-material/Fastfood';
-import EventIcon from '@mui/icons-material/Event';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Divider, Drawer, useMediaQuery } from '@mui/material';
@@ -18,7 +17,6 @@ const menu = [
     { title: "Menu", icon: <ShopTwoIcon />, path: "/menu" },
     { title: "FoodCategory", icon: <CategoryIcon />, path: "/category" },
     { title: "Ingredients", icon: <FastfoodIcon />, path: "/ingredients" },
-    { title: "Events", icon: <EventIcon />, path: "/events" },
     { title: "Details", icon: <AdminPanelSettingsIcon />, path: "/details" },
     { title: "Logout", icon: <LogoutIcon />, path: "/logout" },
 ]

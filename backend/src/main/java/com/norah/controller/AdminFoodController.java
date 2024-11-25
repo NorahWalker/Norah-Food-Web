@@ -32,7 +32,7 @@ public class AdminFoodController {
                                            @RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
 
-        Restaurant restaurant = restaurantService.findRestaurantById(req.getRestaurantId());
+        Restaurant restaurant = restaurantService.getRestaurantByUserId(user.getId());
 
         Food food = foodService.createFood(req, req.getCategory(), restaurant);
 

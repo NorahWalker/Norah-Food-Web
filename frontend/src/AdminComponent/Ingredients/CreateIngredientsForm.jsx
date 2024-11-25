@@ -1,27 +1,33 @@
 import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material'
 import React, { useState } from 'react'
-import { useDispatch } from 'react-redux';
-import { createIngredientCategory } from '../../component/State/Ingredients/Action';
+import { useDispatch, useSelector } from 'react-redux';
+import { createIngredient } from '../../component/State/Ingredients/Action';
+
 
 
 export const CreateIngredientsForm = () => {
-    const [formData, setFormData] = useState({ name: "", ingredientsCategoryId: "" })
+    const { restaurant, ingredients } = useSelector((store) => store);
+    const jwt = localStorage.getItem("jwt");
+    const [formData, setFormData] = useState({
+        name: "",
+        categoryId: ""
+    })
+    const dispatch = useDispatch();
     const handleSubmit = (e) => {
-        e.preventDefault(); 
+        e.preventDefault();
         const data = {
-            name: formData.ingredientName,
-            ingredientsCategoryId: {
-                id: 1,
-            }
+            ...formData,
+            restaurantId: restaurant.userRestaurant.id
         }
+        dispatch(createIngredient({data, jwt}))
         console.log(data)
-        
-
     }
+
     const handleInputChange = (e) => {
         const { name, value } = e.target
         setFormData({
-            ...formData, [name]: value
+            ...formData,
+            [name]: value
         })
     }
     return (
@@ -30,30 +36,31 @@ export const CreateIngredientsForm = () => {
                 <h1 className='text-gray-400 text-center text-xl pb-10'>Create Ingredient</h1>
                 <form className='space-y-5' onSubmit={handleSubmit}>
                     <TextField fullWidth
-                        id="ingredientName"
-                        name="ingredientName"
+                        id="name"
+                        name="name"
                         label="Ingredient Name"
                         variant="outlined"
                         onChange={handleInputChange}
-                        value={formData.ingredientName}
+                        value={formData.name}
                     />
 
                     <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">Category Select</InputLabel>
                         <Select
                             labelId="demo-simple-select-label"
-                            id="ingredientsCategoryId"
+                            id="categoryId"
                             value={formData.ingredientsCategoryId}
-                            label="ingredientsCategoryId"
+                            label="Category Select"
                             onChange={handleInputChange}
-                            name="ingredientsCategoryId"
+                            name="categoryId"
                         >
-                            <MenuItem value={10}>Yes</MenuItem>
-                            <MenuItem value={20}>No</MenuItem>
+                            {ingredients.category.map((item) => <MenuItem value={item.id}>{item.name}</MenuItem>)
+                            }
+
                         </Select>
                     </FormControl>
 
-                    <Button variant='contained' type='submit'>Create Category</Button>
+                    <Button variant='contained' type='submit'>Create Ingredient</Button>
 
                 </form>
             </div>

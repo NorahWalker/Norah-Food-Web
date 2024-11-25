@@ -4,7 +4,7 @@ import { CREATE_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENT_CATEGORY_SUCCESS, GE
 
 const initialState = {
     ingredients: [],
-    category: [],
+    category: []    ,
     update: null
 }
 

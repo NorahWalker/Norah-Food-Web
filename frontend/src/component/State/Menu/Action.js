@@ -118,12 +118,9 @@ export const deleteFoodAction = ({ foodId, jwt }) => {
                     headers: { Authorization: `Bearer ${jwt}`, }
                 }
             );
-            console.log("foode deleted", data);
+            console.log("food deleted", data);
                 dispatch({ type: DELETE_MENU_ITEM_SUCCESS, payload: foodId })
-
-
         } catch (error) {
-
             dispatch({ type: DELETE_MENU_ITEM_FAILURE, payload: error });
         }
     };

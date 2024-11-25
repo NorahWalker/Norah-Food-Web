@@ -1,11 +1,13 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useFormik } from 'formik'
 import { Button, CircularProgress, Grid, IconButton, TextField } from '@mui/material'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
 import { uploadImageToCloudinary } from '../util/UploadToCloudinary';
 import { Box, FormControl, InputLabel, MenuItem, Select, OutlinedInput, Chip } from '@mui/material';
-
+import { useDispatch, useSelector } from 'react-redux';
+import { createMenuItem } from '../../component/State/Menu/Action';
+import { getIngredientsOfRestaurant } from '../../component/State/Ingredients/Action';
 
 const initialValues = {
     name: "",
@@ -20,11 +22,15 @@ const initialValues = {
 }
 
 export const CreateMenuForm = () => {
+    const dispatch = useDispatch();
+    const jwt = localStorage.getItem("jwt");
+    const { restaurant, ingredients } = useSelector(store => store)
     const [uploadImage, setUploadImage] = useState(false)
     const formik = useFormik({
         initialValues,
         onSubmit: (values) => {
-            values.restaurantId = 1
+            values.restaurantId = restaurant.userRestaurant.id
+            dispatch(createMenuItem({ menu: values, jwt }))
             console.log("data-----", values);
         }
     })
@@ -41,6 +47,10 @@ export const CreateMenuForm = () => {
         updatedImages.splice(index, 1);
         formik.setFieldValue("images", updatedImages)
     }
+
+    useEffect(() => {
+        dispatch(getIngredientsOfRestaurant({ id: restaurant.userRestaurant.id, jwt }))
+    }, [])
 
     return (
         <div className='py-10 px-5 lg:flex items-center justify-center min-h-screen'>
@@ -137,9 +147,8 @@ export const CreateMenuForm = () => {
                                     onChange={formik.handleChange}
                                     name="category"
                                 >
-                                    <MenuItem value={10}>Ten</MenuItem>
-                                    <MenuItem value={20}>Twenty</MenuItem>
-                                    <MenuItem value={30}>Thirty</MenuItem>
+                                    {restaurant.categories?.map((item) => <MenuItem value={item}>{item.name}</MenuItem>)}
+
                                 </Select>
                             </FormControl>
 
@@ -158,18 +167,18 @@ export const CreateMenuForm = () => {
                                     renderValue={(selected) => (
                                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                                             {selected.map((value) => (
-                                                <Chip key={value} label={value} />
+                                                <Chip key={value.id} label={value.name} />
                                             ))}
                                         </Box>
                                     )}
                                 // MenuProps={MenuProps}
                                 >
-                                    {["Strawberry", "Banana", "Apple"].map((name, index) => (
+                                    {ingredients.ingredients?.map((item, index) => (
                                         <MenuItem
-                                            key={name}
-                                            value={name}
+                                            key={item.id}
+                                            value={item}
                                         >
-                                            {name}
+                                            {item.name}
                                         </MenuItem>
                                     ))}
                                 </Select>

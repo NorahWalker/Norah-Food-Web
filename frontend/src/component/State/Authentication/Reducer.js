@@ -22,22 +22,31 @@ export const authReducer = (state = initialState, action) => {
         case LOGIN_SUCCESS:
             return { ...state, isLoading: false, jwt: action.payload, success: "Registered Successfully" };
         case GET_USER_SUCCESS:
-            return { 
-                ...state, 
-                isLoading: false, 
-                user: action.payload, 
-                favorites: action.payload.favorites
+            return {
+                ...state,
+                isLoading: false,
+                user: action.payload,
+                favorite: action.payload.favourites || []
             };
+
         case ADD_TO_FAVORITE_SUCCESS:
             return {
-                ...state, 
-                isLoading: false, 
+                ...state,
+                isLoading: false,
                 error: null,
                 favorite: isPresentInFavorite(state.favorite, action.payload)
                     ? state.favorite.filter((item) => item.id !== action.payload.id)
                     : [action.payload, ...state.favorite],
-
+                user: {
+                    ...state.user,
+                    favourites: isPresentInFavorite(state.favorite, action.payload)
+                        ? state.favorite.filter((item) => item.id !== action.payload.id)
+                        : [action.payload, ...state.favorite]
+                }
             };
+
+
+ 
 
         case LOGOUT:
             return initialState;

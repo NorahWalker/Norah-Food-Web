@@ -11,7 +11,7 @@ export const RestaurantDetails = () => {
   const { restaurant } = useSelector((store) => store);
   const dispatch = useDispatch();
 
-  
+
 
   const handleRestaurantStatus = () => {
     dispatch(updateRestaurantStatus({
@@ -104,7 +104,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Country</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.address?.country}
                   </p>
                 </div>
 
@@ -112,7 +112,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>City</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.address?.city}
                   </p>
                 </div>
 
@@ -120,7 +120,7 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Postal Code</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.address?.postalCode}
                   </p>
                 </div>
 
@@ -128,11 +128,9 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Street Address</p>
                   <p className="text-gray-400">
                     <span className='pr-5'>-</span>
-                    I dont what to write
+                    {restaurant.userRestaurant?.address?.streetAddress}
                   </p>
                 </div>
-
-
               </div>
             </CardContent>
           </Card>
@@ -165,14 +163,22 @@ export const RestaurantDetails = () => {
                   <p className='w-48'>Social</p>
                   <div className='flex text-gray-400 items-center pb-3 gap-2'>
                     <span className='pr-5'>-</span>
-                    <a href={restaurant.userRestaurant?.contactInformation.facebook}></a>
-                    <InstagramIcon sx={{ fontSize: "3rem" }} />
-                    <a href={restaurant.userRestaurant?.contactInformation.instagram}></a>
-                    <FacebookIcon sx={{ fontSize: "3rem" }} />
-
+                    <a
+                      href={restaurant.userRestaurant?.contactInformation.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <InstagramIcon sx={{ fontSize: "3rem" }} />
+                    </a>
+                    <a
+                      href={restaurant.userRestaurant?.contactInformation.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FacebookIcon sx={{ fontSize: "3rem" }} />
+                    </a>
                   </div>
                 </div>
-
               </div>
             </CardContent>
           </Card>

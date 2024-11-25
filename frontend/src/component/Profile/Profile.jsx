@@ -3,7 +3,6 @@ import { ProfileNavigation } from './ProfileNavigation'
 import { Route, Routes } from 'react-router-dom'
 import UserProfile from './UserProfile'
 import { Address } from './Address'
-import { Events } from './Events'
 import { Orders } from './Orders'    
 import { Favourites } from './Favourites'
 
@@ -20,7 +19,6 @@ const Profile = () => {
                     <Route path='/orders' element={<Orders />} />
                     <Route path='/address' element={<Address />} />
                     <Route path='/favourites' element={<Favourites />} />
-                    <Route path='/events' element={<Events />} />
                 </Routes>
             </div>
         </div>

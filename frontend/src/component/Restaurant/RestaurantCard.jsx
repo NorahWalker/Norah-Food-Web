@@ -23,7 +23,7 @@ const RestaurantCard = ({item}) => {
             navigate(`/restaurant/${item.address.city}/${item.name}/${item.id}`)
         }
     }
-
+    console.log("Restaurant data:", item);
     return (
         <Card className='w-[18rem]'>
 
