@@ -26,4 +26,6 @@ public interface RestaurantService {
 
     public Restaurant updateRestaurantStatus(Long id) throws Exception;
 
+    public List<Restaurant> searchRestaurants(String keyword);
+
 }

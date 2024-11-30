@@ -7,6 +7,7 @@ import Cart from '../Cart/Cart'
 import Profile from '../Profile/Profile'
 import { Auth } from '../Auth/Auth';
 import { PaymentSuccess } from '../PaymentSuccess/PaymentSuccess';
+import { SearchResults } from '../Search/SearchResults';
 
 export const CustomerRoute = () => {
     return (
@@ -19,6 +20,7 @@ export const CustomerRoute = () => {
                 <Route path='/cart' element={<Cart />} />
                 <Route path='/my-profile/*' element={<Profile />} />
                 <Route path='/payment/success/:id' element={<PaymentSuccess />} />
+                <Route path='/search' element={<SearchResults />} />
             </Routes>
             <Auth />
         </div>

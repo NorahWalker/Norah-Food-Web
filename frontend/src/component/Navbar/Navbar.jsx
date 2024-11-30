@@ -8,6 +8,7 @@ import { Person } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { findCart } from '../../component/State/Cart/Action';
+import { SearchBar } from '../../component/Search/SearchBar';
 
 export const Navbar = () => {
     const { auth, cart } = useSelector(store => store);
@@ -41,11 +42,8 @@ export const Navbar = () => {
 
             <div className='flex items-center space-x-2 lg:space-x-10'>
 
-                <div className=''>
-                    <IconButton>
-                        <SearchIcon sx={{ fontSize: "1.5rem" }} />
-                    </IconButton>
-
+                <div>
+                    <SearchBar />
                 </div>
                 <div className=''>
 

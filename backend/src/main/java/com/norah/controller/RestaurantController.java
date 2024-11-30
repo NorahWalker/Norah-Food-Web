@@ -23,14 +23,9 @@ public class RestaurantController {
     private UserService userService;
 
     @GetMapping("/search")
-    public ResponseEntity<List<Restaurant>> searchRestaurant(
-            @RequestHeader("Authorization") String jwt,
-            @RequestParam String keyword
-    ) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
-
-        List<Restaurant> restaurant = restaurantService.searchRestaurant(keyword);
-        return new ResponseEntity<>(restaurant, HttpStatus.OK);
+    public ResponseEntity<List<Restaurant>> searchRestaurants(@RequestParam String keyword) {
+        List<Restaurant> restaurants = restaurantService.searchRestaurants(keyword);
+        return new ResponseEntity<>(restaurants, HttpStatus.OK);
     }
 
     @GetMapping()

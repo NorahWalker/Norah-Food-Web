@@ -29,7 +29,7 @@ public class RestaurantServiceImp implements RestaurantService {
 
     @Override
     public Restaurant createRestaurant(CreateRestaurantRequest req, User user) {
-       
+
         Address address = req.getAddress();
         Address savedAddress = addressRepository.save(address);
 
@@ -45,6 +45,11 @@ public class RestaurantServiceImp implements RestaurantService {
         restaurant.setOwner(user);
 
         return restaurantRepository.save(restaurant);
+    }
+
+    @Override
+    public List<Restaurant> searchRestaurants(String keyword) {
+        return restaurantRepository.searchRestaurants(keyword);
     }
 
     @Override
@@ -114,7 +119,7 @@ public class RestaurantServiceImp implements RestaurantService {
         boolean isFavourited = false;
         List<RestaurantDto> favourites = user.getFavourites();
         for (RestaurantDto favourite : favourites) {
-            if(favourite.getId().equals(restaurantId)) {
+            if (favourite.getId().equals(restaurantId)) {
                 isFavourited = true;
                 break;
             }
@@ -129,7 +134,6 @@ public class RestaurantServiceImp implements RestaurantService {
         userRepository.save(user);
         return dto;
     }
-
 
     @Override
     public Restaurant updateRestaurantStatus(Long id) throws Exception {

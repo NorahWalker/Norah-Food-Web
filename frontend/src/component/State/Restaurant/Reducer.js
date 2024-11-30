@@ -148,6 +148,28 @@ const restaurantReducer = (state = initialState, action) => {
                 stats: action.payload
             };
 
+        case actionTypes.SEARCH_RESTAURANTS_REQUEST:
+            return {
+                ...state,
+                loading: true,
+                error: null
+            };
+
+        case actionTypes.SEARCH_RESTAURANTS_SUCCESS:
+            return {
+                ...state,
+                loading: false,
+                restaurants: action.payload,
+                error: null
+            };
+
+        case actionTypes.SEARCH_RESTAURANTS_FAILURE:
+            return {
+                ...state,
+                loading: false,
+                error: action.payload
+            };
+
         default:
             return state;
     }

@@ -52,7 +52,11 @@ import {
     GET_RESTAURANTS_EVENTS_REQUEST,
     GET_RESTAURANTS_EVENTS_SUCCESS,
 
-    GET_RESTAURANT_STATS_SUCCESS
+    GET_RESTAURANT_STATS_SUCCESS,
+
+    SEARCH_RESTAURANTS_REQUEST,
+    SEARCH_RESTAURANTS_SUCCESS,
+    SEARCH_RESTAURANTS_FAILURE
 } from "./ActionType"
 
 
@@ -238,6 +242,22 @@ export const getRestaurantStats = (jwt) => {
             console.log("error", error);
         }
     }
+};
+
+export const searchRestaurants = ({keyword, jwt}) => {
+  return async (dispatch) => {
+    dispatch({ type: SEARCH_RESTAURANTS_REQUEST });
+    try {
+      const { data } = await api.get(`/api/restaurants/search?keyword=${keyword}`, {
+        headers: {
+          Authorization: `Bearer ${jwt}`,
+        },
+      });
+      dispatch({ type: SEARCH_RESTAURANTS_SUCCESS, payload: data });
+    } catch (error) {
+      dispatch({ type: SEARCH_RESTAURANTS_FAILURE, payload: error.message });
+    }
+  };
 };
 
 
