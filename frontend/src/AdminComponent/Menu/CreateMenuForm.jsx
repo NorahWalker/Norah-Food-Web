@@ -8,11 +8,12 @@ import { Box, FormControl, InputLabel, MenuItem, Select, OutlinedInput, Chip } f
 import { useDispatch, useSelector } from 'react-redux';
 import { createMenuItem } from '../../component/State/Menu/Action';
 import { getIngredientsOfRestaurant } from '../../component/State/Ingredients/Action';
+import { useNavigate } from 'react-router-dom';
 
 const initialValues = {
     name: "",
     description: "",
-    price: "",
+    price: 0,
     category: "",
     restaurantId: '',
     vegetarian: true,
@@ -22,16 +23,30 @@ const initialValues = {
 }
 
 export const CreateMenuForm = () => {
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const jwt = localStorage.getItem("jwt");
     const { restaurant, ingredients } = useSelector(store => store)
     const [uploadImage, setUploadImage] = useState(false)
     const formik = useFormik({
         initialValues,
+        validate: (values) => {
+            const errors = {};
+            if (isNaN(values.price) || values.price <= 0) {
+                errors.price = 'Price must be a valid number greater than 0';
+            }
+            return errors;
+        },
         onSubmit: (values) => {
-            values.restaurantId = restaurant.userRestaurant.id
-            dispatch(createMenuItem({ menu: values, jwt }))
-            console.log("data-----", values);
+            const formData = {
+                ...values,
+                price: Number(values.price),
+                restaurantId: restaurant.userRestaurant.id
+            };
+            dispatch(createMenuItem({ menu: formData, jwt }))
+                .then(() => {
+                    navigate('/admin/restaurants/menu');
+                });
         }
     })
     const handleImageChange = async (e) => {
@@ -130,9 +145,12 @@ export const CreateMenuForm = () => {
                                 id="price"
                                 name="price"
                                 label="Price"
+                                type="number"
                                 variant="outlined"
                                 onChange={formik.handleChange}
                                 value={formik.values.price}
+                                error={formik.touched.price && Boolean(formik.errors.price)}
+                                helperText={formik.touched.price && formik.errors.price}
                             />
 
                         </Grid>

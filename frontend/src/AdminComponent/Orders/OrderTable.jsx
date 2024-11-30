@@ -1,5 +1,5 @@
 import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, AvatarGroup, Avatar, Chip, Menu, MenuItem, Button } from '@mui/material'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchRestaurantOrders, updateOrderStatus } from '../../component/State/Restaurant Order/Action';
 
@@ -16,18 +16,25 @@ export const OrderTable = () => {
     const dispatch = useDispatch();
     const jwt = localStorage.getItem("jwt");
     const { restaurant, restaurantOrder, ingredients, menu } = useSelector(store => store)
-    const [anchorEl, setAnchorEl] = React.useState(null);
-    const open = Boolean(anchorEl);
-    const handleClick = (event) => {
-        setAnchorEl(event.currentTarget);
+    const [menuState, setMenuState] = useState({});
+
+    const handleClick = (event, orderId) => {
+        setMenuState({
+            ...menuState,
+            [orderId]: event.currentTarget
+        });
     };
-    const handleClose = () => {
-        setAnchorEl(null);
+
+    const handleClose = (orderId) => {
+        setMenuState({
+            ...menuState,
+            [orderId]: null
+        });
     };
 
     const handleUpdateOrder = (orderId, orderStatus) => {
         dispatch(updateOrderStatus({ orderId, orderStatus, jwt }))
-        handleClose();
+        handleClose(orderId);
     }
 
     useEffect(() => {
@@ -86,27 +93,23 @@ export const OrderTable = () => {
                                     <TableCell align="right">{item.orderStatus}</TableCell>
                                     <TableCell align="right">
                                         <Button
-                                            id="basic-button"
-                                            aria-controls={open ? 'basic-menu' : undefined}
-                                            aria-haspopup="true"
-                                            aria-expanded={open ? 'true' : undefined}
-                                            onClick={handleClick}
+                                            onClick={(e) => handleClick(e, item.id)}
                                         >
                                             Dashboard
                                         </Button>
                                         <Menu
-                                            id="basic-menu"
-                                            anchorEl={anchorEl}
-                                            open={open}
-                                            onClose={handleClose}
-                                            MenuListProps={{
-                                                'aria-labelledby': 'basic-button',
-                                            }}
+                                            anchorEl={menuState[item.id]}
+                                            open={Boolean(menuState[item.id])}
+                                            onClose={() => handleClose(item.id)}
                                         >
-                                            {orderStatus.map((status) => <MenuItem onClick={() => handleUpdateOrder(item.id,status.value)}>
-                                            {status.label}</MenuItem>)}
-                                            <MenuItem onClick={handleClose}>My account</MenuItem>
-                                            <MenuItem onClick={handleClose}>Logout</MenuItem>
+                                            {orderStatus.map((status) => (
+                                                <MenuItem 
+                                                    key={status.value}
+                                                    onClick={() => handleUpdateOrder(item.id, status.value)}
+                                                >
+                                                    {status.label}
+                                                </MenuItem>
+                                            ))}
                                         </Menu>
                                     </TableCell>
                                 </TableRow>

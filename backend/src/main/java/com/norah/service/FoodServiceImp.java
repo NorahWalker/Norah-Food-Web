@@ -35,6 +35,7 @@ public class FoodServiceImp implements FoodService {
         food.setSeasonal(req.isSeasonal());
         food.setVegetarian(req.isVegetarian());
         food.setCreationDate(new Date());
+        food.setAvailable(true);
 
 
         food.setImages(req.getImages());        Food saveFood = foodRepository.save(food);

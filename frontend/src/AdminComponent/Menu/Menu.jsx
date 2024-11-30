@@ -1,8 +1,27 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { MenuTable } from './MenuTable'
-import { Card, Typography, FormControl, RadioGroup, FormControlLabel, Radio } from '@mui/material'
+import { Card } from '@mui/material'
+import { useDispatch, useSelector } from 'react-redux'
+import { getMenuItemsByRestaurantId } from '../../component/State/Menu/Action'
 
 export const Menu = () => {
+  const dispatch = useDispatch();
+  const jwt = localStorage.getItem("jwt");
+  const { restaurant } = useSelector(store => store);
+
+  useEffect(() => {
+    if (restaurant?.userRestaurant?.id) {
+      dispatch(getMenuItemsByRestaurantId({
+        restaurantId: restaurant.userRestaurant.id,
+        jwt,
+        vegetarian: false,
+        nonVegetarian: false,
+        seasonal: false,
+        foodCategory: "",
+      }));
+    }
+  }, [restaurant.userRestaurant]);
+
   return (
     <div className="p-8 bg-black min-h-screen">
       <div className="mb-8">
