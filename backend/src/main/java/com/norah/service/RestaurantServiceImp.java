@@ -29,11 +29,12 @@ public class RestaurantServiceImp implements RestaurantService {
 
     @Override
     public Restaurant createRestaurant(CreateRestaurantRequest req, User user) {
-
-        Address address = addressRepository.save(req.getAddress());
+       
+        Address address = req.getAddress();
+        Address savedAddress = addressRepository.save(address);
 
         Restaurant restaurant = new Restaurant();
-        restaurant.setAddress(address);
+        restaurant.setAddress(savedAddress); // Gán address đã lưu
         restaurant.setContactInformation(req.getContactInformation());
         restaurant.setCuisineType(req.getCuisineType());
         restaurant.setDescription(req.getDescription());

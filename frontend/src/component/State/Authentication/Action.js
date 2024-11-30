@@ -27,42 +27,66 @@ export const registerUser = (reqData) => async (dispatch) => {
 
 export const loginUser = (reqData) => async (dispatch) => {
     dispatch({ type: LOGIN_REQUEST });
+    
     try {
-        const { data } = await axios.post(`${API_URL}/auth/signin`, reqData.userData);
-        if (data.jwt) localStorage.setItem("jwt", data.jwt);
-        if (data.role === "ROLE_RESTAURANT_OWNER") {
-            reqData.navigate("/admin/restaurants");
+        const response = await api.post(`/auth/signin`, reqData.userData);
+        
+        if (!response) {
+            throw new Error('No response received from server');
         }
 
-        else {
-            reqData.navigate("/");
+        const { data } = response;
+        
+        if (!data) {
+            throw new Error('Invalid response data');
         }
-        dispatch({ type: LOGIN_SUCCESS, payload: data.jwt });
-        console.log("login success", data)
 
+        if (data.jwt) {
+            localStorage.setItem("jwt", data.jwt);
+            dispatch({ type: LOGIN_SUCCESS, payload: data.jwt });
+            
+            if (data.role === "ROLE_RESTAURANT_OWNER") {
+                reqData.navigate("/admin/restaurants");
+            } else {
+                reqData.navigate("/");
+            }
+        } else {
+            throw new Error('No JWT token received');
+        }
     } catch (error) {
-        dispatch({ type: LOGIN_FAILURE, payload: error });
-        console.log("Error", error);
+        console.error("Login error:", error);
+        dispatch({ 
+            type: LOGIN_FAILURE, 
+            payload: error.response?.data?.message || error.message || 'Login failed'
+        });
     }
-}
+};
 
 export const getUser = (jwt) => async (dispatch) => {
     dispatch({ type: GET_USER_REQUEST });
     try {
-        const { data } = await api.get(`${API_URL}/api/users/profile`, {
+        if (!jwt) {
+            throw new Error('No JWT token provided');
+        }
+
+        const response = await api.get(`${API_URL}/api/users/profile`, {
             headers: {
                 Authorization: `Bearer ${jwt}`
             }
         });
 
-        dispatch({ type: GET_USER_SUCCESS, payload: data });
-        console.log("user profile", data)
+        if (!response) {
+            throw new Error('No response from server');
+        }
+
+        dispatch({ type: GET_USER_SUCCESS, payload: response.data });
+        console.log("user profile", response.data);
 
     } catch (error) {
-        dispatch({ type: GET_USER_FAILURE, payload: error });
         console.log("Error", error);
+        dispatch({ type: GET_USER_FAILURE, payload: error.message || 'Failed to get user data' });
     }
-}
+};
 
 export const getUserAddress = (jwt) => async (dispatch) => {
     try {
@@ -96,12 +120,7 @@ export const addToFavorite = ({ jwt, restaurantId }) => async (dispatch) => {
 }
 
 export const logout = () => async (dispatch) => {
-    try {
-        localStorage.clear();
-        dispatch({ type: LOGOUT });
-        console.log("logout success");
-
-    } catch (error) {
-        console.log("Error", error);
-    }
+    localStorage.removeItem("jwt");
+    dispatch({type: LOGOUT});
+    dispatch({type: "LOGOUT"});
 }

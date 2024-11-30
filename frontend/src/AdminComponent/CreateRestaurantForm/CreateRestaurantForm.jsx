@@ -41,7 +41,8 @@ export const CreateRestaurantForm = () => {
           streetAddress: values.streetAddress,
           city: values.city,
           postalCode: values.postalCode,
-          country: values.country
+          country: values.country,
+          id: null
         },
 
         contactInformation: {

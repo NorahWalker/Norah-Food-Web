@@ -132,6 +132,16 @@ const restaurantReducer = (state = initialState, action) => {
                 loading: false,
                 error: action.payload,
             };
+
+        case "LOGOUT":
+            return {
+                ...initialState,
+                loading: false,
+                error: null,
+                userRestaurant: null,
+                restaurants: []
+            };
+
         default:
             return state;
     }

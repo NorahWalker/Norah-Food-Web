@@ -27,11 +27,6 @@ const initialValues = {
     city: ""
 };
 
-// const validationSchema = Yup.object.shape({
-//     streetAddress: Yup.string().required("Street address is required"),
-//     postalcode: Yup.required("Postal code address is required"),
-//     city: Yup.string().required("City address is required")
-// })
 
 
 const Cart = () => {

@@ -2,7 +2,9 @@ import { LOGOUT } from "../Authentication/ActionType";
 import * as actionTypes from "./ActionType";
 
 const initialState = {
-    cart: null,
+    cart: {
+        items: []
+    },
     cartItems: [],
     loading: false,
     error: null,

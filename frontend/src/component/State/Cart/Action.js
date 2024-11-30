@@ -8,16 +8,24 @@ export const findCart = (token) => {
     return async (dispatch) => {
         dispatch({ type: FIND_CART_REQUEST });
         try {
-            const response = await api.get(`api/cart`, {
+            const response = await api.get(`/api/cart`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
             });
-            console.log("find cart", response.data)
+            
+            if (!response) {
+                throw new Error('No response received');
+            }
+            
+            console.log("find cart", response.data);
             dispatch({ type: FIND_CART_SUCCESS, payload: response.data });
         } catch (error) {
-            console.log("error", error) 
-            dispatch({ type: FIND_CART_FAILURE, payload: error.response.data });
+            console.log("error", error);
+            dispatch({ 
+                type: FIND_CART_FAILURE, 
+                payload: error.response?.data || error.message || 'Failed to find cart'
+            });
         }
     }
 };
