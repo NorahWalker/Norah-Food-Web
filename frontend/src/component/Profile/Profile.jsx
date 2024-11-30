@@ -17,7 +17,6 @@ const Profile = () => {
                 <Routes>
                     <Route path='/' element={<UserProfile />} />
                     <Route path='/orders' element={<Orders />} />
-                    <Route path='/address' element={<Address />} />
                     <Route path='/favourites' element={<Favourites />} />
                 </Routes>
             </div>

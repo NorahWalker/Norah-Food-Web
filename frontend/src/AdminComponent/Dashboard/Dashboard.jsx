@@ -2,8 +2,6 @@ import { Grid, Card, CardHeader, TableContainer, Paper, IconButton } from '@mui/
 import React, { useState, useEffect } from 'react'
 import { MenuTable } from '../Menu/MenuTable'
 import { OrderTable } from '../Orders/OrderTable'
-import { ShoppingBagIcon, CurrencyDollarIcon } from '@heroicons/react/24/outline'
-import { Bars3Icon as MenuIcon } from '@heroicons/react/24/outline'
 import { MoreVert as MoreVertIcon } from '@mui/icons-material'
 import { useDispatch, useSelector } from 'react-redux'
 import { getRestaurantStats } from '../../component/State/Restaurant/Action'
@@ -38,10 +36,10 @@ export const RestaurantDashboard = () => {
   return (
     <div className="p-8 bg-black min-h-screen">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent mb-2">
+        <h1 className="text-2xl font-semibold bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent">
           Dashboard Overview
         </h1>
-        <p className="text-gray-400">Welcome back to your restaurant command center</p>
+        <p className="text-gray-400 mt-2">Welcome back to your restaurant command center</p>
       </div>
 
       {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

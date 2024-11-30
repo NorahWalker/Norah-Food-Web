@@ -13,9 +13,6 @@ import { logout } from '../State/Authentication/Action';
 const menu = [
     { title: "Orders", icon: <ShoppingBagIcon /> },
     { title: "Favourites", icon: <FavoriteIcon /> },
-    { title: "Address", icon: <HomeIcon /> },
-    { title: "Payment", icon: <AccountBalanceWalletIcon /> },
-    { title: "Notifications", icon: <NotificationsActiveIcon /> },
     { title: "Logout", icon: <LogoutIcon /> }
 ]
 

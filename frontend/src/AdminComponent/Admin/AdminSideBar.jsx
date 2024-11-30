@@ -12,13 +12,13 @@ import { logout } from '../../component/State/Authentication/Action';
 
 
 const menu = [
-    { title: "Dashboard", icon: <Dashboard />, path: "/" },
-    { title: "Orders", icon: <ShoppingBag />, path: "/orders" },
-    { title: "Menu", icon: <ShopTwoIcon />, path: "/menu" },
-    { title: "FoodCategory", icon: <CategoryIcon />, path: "/category" },
-    { title: "Ingredients", icon: <FastfoodIcon />, path: "/ingredients" },
-    { title: "Details", icon: <AdminPanelSettingsIcon />, path: "/details" },
-    { title: "Logout", icon: <LogoutIcon />, path: "/logout" },
+    { title: "Dashboard", heading: "Dashboard Overview", icon: <Dashboard className="text-green-600" />, path: "/" },
+    { title: "Orders", heading: "Order Management", icon: <ShoppingBag className="text-green-600" />, path: "/orders" },
+    { title: "Menu", heading: "Menu Items", icon: <ShopTwoIcon className="text-green-600" />, path: "/menu" },
+    { title: "FoodCategory", heading: "Food Category", icon: <CategoryIcon className="text-green-600" />, path: "/category" },
+    { title: "Ingredients", heading: "Ingredient Management", icon: <FastfoodIcon className="text-green-600" />, path: "/ingredients" },
+    { title: "Details", heading: "Restaurant Details", icon: <AdminPanelSettingsIcon className="text-green-600" />, path: "/details" },
+    { title: "Logout", icon: <LogoutIcon className="text-green-600" />, path: "/logout" }
 ]
 
 export const AdminSideBar = ({ handleClose }) => {
@@ -48,28 +48,28 @@ export const AdminSideBar = ({ handleClose }) => {
         >
             <div className="p-4 flex items-center gap-3 border-b border-gray-700">
                 <div className="w-10 h-10 relative">
-                    <svg viewBox="0 0 24 24" className="w-full h-full fill-current text-pink-500">
+                    <svg viewBox="0 0 24 24" className="w-full h-full fill-current text-green-600">
                         <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
                     </svg>
                     <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-gray-800"></div>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+                    <span className="text-xl font-bold bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent">
                         Norah Food
                     </span>
-                    <span className="text-sm text-gray-400">Restaurant Admin</span>
+                    <span className="text-sm text-green-400">Restaurant Admin</span>
                 </div>
             </div>
-            
-            <div className='py-8 flex flex-col gap-2'>
+
+            <div className="flex flex-col gap-2 mt-5">
                 {menu.map((item, i) => (
                     <div 
                         key={item.title}
                         onClick={() => handleNavigate(item)} 
-                        className='px-6 py-3 flex items-center gap-4 cursor-pointer hover:bg-gray-800 transition-colors'
+                        className='px-6 py-3 flex items-center gap-4 cursor-pointer hover:bg-green-900/30 transition-colors'
                     >
-                        <span className="text-pink-500">{item.icon}</span>
-                        <span className="text-gray-200">{item.title}</span>
+                        {item.icon}
+                        <span className="text-gray-200 hover:text-green-400">{item.title}</span>
                     </div>
                 ))}
             </div>

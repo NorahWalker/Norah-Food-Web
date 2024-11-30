@@ -4,7 +4,7 @@ export const darkTheme = createTheme({
     palette:{
         mode:"dark",
         primary:{
-            main:"#e91e63"
+            main:"#2e7d32"
         },
         background:{
             default:"#000000",
