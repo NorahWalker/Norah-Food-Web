@@ -34,25 +34,20 @@ public class OrderServiceImp implements OrderService {
     private CartService cartService;
 
     @Override
-    public Order createOrder(OrderRequest order, User user) throws Exception {
+    public Order createOrder(OrderRequest orderRequest, User user) throws Exception {
+        Restaurant restaurant = restaurantService.findRestaurantById(orderRequest.getRestaurantId());
 
-        Address shippingAddress = order.getDeliveryAddress();
-
-        Address savedAddress = addressRepository.save(shippingAddress);
-
-        if (!user.getAddresses().contains(savedAddress)) {
-            user.getAddresses().add(savedAddress);
-            userRepository.save(user);
-        }
-
-        Restaurant restaurant = restaurantService.findRestaurantById(order.getRestaurantId());
+        Address deliveryAddress = orderRequest.getDeliveryAddress();
+        Address savedAddress = addressRepository.save(deliveryAddress);
 
         Order createdOrder = new Order();
         createdOrder.setCustomer(user);
-        createdOrder.setCreatedAt(new Date());
-        createdOrder.setOrderStatus("PENDING");
-        createdOrder.setDeliveryAddress(savedAddress);
         createdOrder.setRestaurant(restaurant);
+        createdOrder.setOrderStatus("PENDING");
+        createdOrder.setCreatedAt(new Date());
+        createdOrder.setDeliveryAddress(savedAddress);
+        createdOrder.setTotalPrice(orderRequest.getTotalAmount());
+        createdOrder.setTotalAmount(orderRequest.getTotalAmount());
 
         Cart cart = cartService.findCartByUserId(user.getId());
 
@@ -72,7 +67,6 @@ public class OrderServiceImp implements OrderService {
         }
 
         createdOrder.setItems(orderItems);
-        createdOrder.setTotalPrice(order.getTotalAmount());
 
         Order savedOrder = orderRepository.save(createdOrder);
         restaurant.getOrders().add(savedOrder);

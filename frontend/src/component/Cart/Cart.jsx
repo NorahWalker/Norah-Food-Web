@@ -38,10 +38,12 @@ const Cart = () => {
 
     const handleClose = () => setOpen(false);
     const handleSubmit = (value) => {
+        const totalAmount = cart.cart?.total + 2 + 10 || 0;
         const data = {
             jwt: localStorage.getItem("jwt"),
             order: {
                 restaurantId: cart.cartItems[0].food?.restaurant.id,
+                totalAmount: totalAmount,
                 deliveryAddress: {
                     fullName: auth.user?.fullName,
                     streetAddress: value.streetAddress,

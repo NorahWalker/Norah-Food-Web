@@ -20,6 +20,10 @@ public class PaymentServiceImp implements PaymentService {
 
         Stripe.apiKey = stripeSecretKey;
 
+        long amount = order.getTotalPrice() != null ? 
+            order.getTotalPrice() : 
+            order.getTotalAmount();
+
         SessionCreateParams params = SessionCreateParams.builder().addPaymentMethodType(
                         SessionCreateParams.
                                 PaymentMethodType.CARD)
@@ -29,7 +33,7 @@ public class PaymentServiceImp implements PaymentService {
                 .addLineItem(SessionCreateParams.LineItem.builder()
                         .setQuantity(1L).setPriceData(SessionCreateParams.LineItem.PriceData.builder()
                                 .setCurrency("USD")
-                                .setUnitAmount((long) order.getTotalPrice() * 100)
+                                .setUnitAmount(amount * 100)
                                 .setProductData(SessionCreateParams.LineItem.PriceData.ProductData.builder()
                                         .setName("Norah food").build())
                                 .build()
