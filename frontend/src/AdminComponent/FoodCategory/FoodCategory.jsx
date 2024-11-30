@@ -3,7 +3,7 @@ import { FoodCategoryTable } from './FoodCategoryTable'
 
 export const FoodCategory = () => {
   return (
-    <div>
+    <div className='p-10'>
         <FoodCategoryTable/>
     </div>
   )

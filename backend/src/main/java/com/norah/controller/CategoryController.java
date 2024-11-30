@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 
 @RestController
@@ -40,5 +41,23 @@ public class CategoryController {
         List<Category> categories = categoryService.findCategoryByRestaurantId(id);
 
         return new ResponseEntity<>(categories, HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/admin/category/{id}")
+    public ResponseEntity<?> deleteCategory(
+            @PathVariable Long id,
+            @RequestHeader("Authorization") String jwt) throws Exception {
+        try {
+            User user = userService.findUserByJwtToken(jwt);
+            categoryService.deleteCategory(id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(
+                new HashMap<String, String>() {{ 
+                    put("message", e.getMessage()); 
+                }}, 
+                HttpStatus.BAD_REQUEST
+            );
+        }
     }
 }

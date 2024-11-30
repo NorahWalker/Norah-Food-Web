@@ -1,23 +1,31 @@
 import { Button, TextField } from '@mui/material'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { createCategoryAction } from '../../component/State/Restaurant/Action';
+import { createCategoryAction, getRestaurantsCategory } from '../../component/State/Restaurant/Action';
 
 export const CreateFoodCategoryForm = () => {
     const { restaurant } = useSelector((store) => store);
     const dispatch = useDispatch();
-    const [formData, setFormData] = useState({ categoryName: "", restaurantId: "" })
+    const [formData, setFormData] = useState({ categoryName: "" });
+
     const handleSubmit = (e) => {
         e.preventDefault();
         const data = {
             name: formData.categoryName,
             restaurantId: {
-                id: 1,
+                id: restaurant.userRestaurant.id
             }
         }
-        dispatch(createCategoryAction({reqData:data, jwt:localStorage.getItem("jwt")}))
-        console.log(data)
-
+        
+        const jwt = localStorage.getItem("jwt");
+        dispatch(createCategoryAction({reqData:data, jwt}))
+            .then(() => {
+                dispatch(getRestaurantsCategory({ 
+                    jwt, 
+                    restaurantId: restaurant.userRestaurant.id 
+                }));
+                setFormData({ categoryName: "" });
+            });
     }
     const handleInputChange = (e) => {
         const { name, value } = e.target

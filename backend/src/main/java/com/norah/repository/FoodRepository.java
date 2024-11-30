@@ -17,4 +17,7 @@ public interface FoodRepository extends JpaRepository<Food, Long> {
 
     @Query("SELECT f FROM Food f JOIN f.ingredients i WHERE i.id = :ingredientId")
     List<Food> findByIngredientsId(@Param("ingredientId") Long ingredientId);
+
+    @Query("SELECT f FROM Food f WHERE f.foodcategory.id = :categoryId")
+    List<Food> findByCategoryId(@Param("categoryId") Long categoryId);
 }
