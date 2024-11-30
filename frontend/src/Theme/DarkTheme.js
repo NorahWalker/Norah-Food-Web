@@ -6,19 +6,28 @@ export const darkTheme = createTheme({
         primary:{
             main:"#e91e63"
         },
-        secondary:{
-            main:"#5A20CB"
-        },
-        black:{
-            main:"#242B2E"
-        },
         background:{
-            main:"#000000",
-            default:"#0D0D0D",
-            paper:"#0D0D0D"
+            default:"#000000",
+            paper:"#121212"
+        }
+    },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 8,
+                    textTransform: 'none',
+                    fontWeight: 600
+                }
+            }
         },
-        textColor:{
-            main:"#111111"
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 12,
+                    backgroundImage: 'linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%)'
+                }
+            }
         }
     }
 })

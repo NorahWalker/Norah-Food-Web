@@ -1,4 +1,3 @@
-
 import { api } from "../../Config/api";
 import {
     GET_RESTAURANT_BY_ID_FAILURE,
@@ -51,7 +50,9 @@ import {
 
     GET_RESTAURANTS_EVENTS_FAILURE,
     GET_RESTAURANTS_EVENTS_REQUEST,
-    GET_RESTAURANTS_EVENTS_SUCCESS
+    GET_RESTAURANTS_EVENTS_SUCCESS,
+
+    GET_RESTAURANT_STATS_SUCCESS
 } from "./ActionType"
 
 
@@ -222,6 +223,21 @@ export const getRestaurantsCategory = ({ jwt, restaurantId }) => {
             dispatch({ type: GET_RESTAURANTS_CATEGORY_FAILURE, payload: error });
         }
     };
+};
+
+export const getRestaurantStats = (jwt) => {
+    return async (dispatch) => {
+        try {
+            const { data } = await api.get(`/api/admin/restaurant/stats`, {
+                headers: {
+                    Authorization: `Bearer ${jwt}`,
+                }
+            });
+            dispatch({ type: GET_RESTAURANT_STATS_SUCCESS, payload: data });
+        } catch (error) {
+            console.log("error", error);
+        }
+    }
 };
 
 

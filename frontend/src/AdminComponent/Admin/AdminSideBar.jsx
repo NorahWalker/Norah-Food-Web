@@ -35,29 +35,44 @@ export const AdminSideBar = ({ handleClose }) => {
         }
     }
     return (
-        <div>
-            <>
-                <Drawer
-                    variant={isSmallScreen ? "temporary" : "permanent"}
-                    onClose={handleClose}
-                    open={true}
-                    anchor='left'
-                    sx={{ zIndex: 1 }}>
-
-
-                    <div className='w-[70vw] lg:w-[20vw] h-screen flex flex-col justify-center text-xl space-y-[1.65rem]'>
-                        {menu.map((item, i) => <>
-
-                            <div onClick={() => handleNavigate(item)} className='px-5 flex items-center gap-5 cursor-pointer'>
-                                {item.icon}
-                                <span>{item.title}</span>
-                            </div>
-                            {i !== menu.length - 1 && <Divider />}
-                        </>)}
+        <Drawer
+            variant={isSmallScreen ? "temporary" : "permanent"}
+            sx={{
+                '& .MuiDrawer-paper': {
+                    background: 'linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%)',
+                    color: '#fff',
+                    width: isSmallScreen ? '70vw' : '250px',
+                    borderRight: '1px solid rgba(255,255,255,0.1)'
+                }
+            }}
+        >
+            <div className="p-4 flex items-center gap-3 border-b border-gray-700">
+                <div className="w-10 h-10 relative">
+                    <svg viewBox="0 0 24 24" className="w-full h-full fill-current text-pink-500">
+                        <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                    </svg>
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-gray-800"></div>
+                </div>
+                <div className="flex flex-col">
+                    <span className="text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+                        Norah Food
+                    </span>
+                    <span className="text-sm text-gray-400">Restaurant Admin</span>
+                </div>
+            </div>
+            
+            <div className='py-8 flex flex-col gap-2'>
+                {menu.map((item, i) => (
+                    <div 
+                        key={item.title}
+                        onClick={() => handleNavigate(item)} 
+                        className='px-6 py-3 flex items-center gap-4 cursor-pointer hover:bg-gray-800 transition-colors'
+                    >
+                        <span className="text-pink-500">{item.icon}</span>
+                        <span className="text-gray-200">{item.title}</span>
                     </div>
-
-                </Drawer>
-            </>
-        </div>
+                ))}
+            </div>
+        </Drawer>
     )
 }

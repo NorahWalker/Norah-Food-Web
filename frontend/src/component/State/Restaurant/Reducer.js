@@ -142,6 +142,12 @@ const restaurantReducer = (state = initialState, action) => {
                 restaurants: []
             };
 
+        case "GET_RESTAURANT_STATS_SUCCESS":
+            return {
+                ...state,
+                stats: action.payload
+            };
+
         default:
             return state;
     }
