@@ -104,13 +104,12 @@ const RestaurantDetails = () => {
                     <div className='space-y-3 mt-3'>
                         <p className='text-gray-500 flex items-center gap-3'>
                             <LocationOnIcon />
-                            <span>Somewhere u can't never find</span>
-
+                            <span>{restaurant.restaurant?.address?.streetAddress}, {restaurant.restaurant?.address?.city}</span>
                         </p>
+
                         <p className='text-gray-500 flex items-center gap-3'>
                             <CalendarTodayIcon />
-                            <span>Mon-Sun 8:00 AM - 11:00 PM</span>
-
+                            <span>{restaurant.restaurant?.openingHours}</span>
                         </p>
                     </div>
 
@@ -150,7 +149,7 @@ const RestaurantDetails = () => {
                                     name='food_category'
                                     value={selectedCategory}
                                 >
-                                    
+
                                     {restaurant.categories.map((item) =>
                                     (<FormControlLabel
                                         key={item.id}
