@@ -71,26 +71,41 @@ const MenuCard = ({ item }) => {
                 <form onSubmit={handleAddToCart}>
                     <div className='flex gap-5 flex-wrap'>
                         {
-                            Object.keys(categorizeIngredients(item.ingredients)).map((category) =>
-                                <div>
-                                    <p>{category}</p>
-                                    <FormGroup>
-                                        {categorizeIngredients(item.ingredients)[category].map((item) =>
-                                            <FormControlLabel
-                                                key={item.id}
-                                                control={
-                                                    <Checkbox
-                                                        onChange={() =>
-                                                            handleCheckBoxChange(item.name)} />}
-                                                label={item.name} />)}
-
-                                    </FormGroup>
-                                </div>
-                            )
+                            Object.keys(categorizeIngredients(item.ingredients))
+                                .map((category) => (
+                                    <div key={category}>
+                                        <p>{category}</p>
+                                        <FormGroup>
+                                            {categorizeIngredients(item.ingredients)[category]
+                                                .filter(ingredient => ingredient.inStock)
+                                                .map((item) => (
+                                                    <FormControlLabel
+                                                        key={item.id}
+                                                        control={
+                                                            <Checkbox
+                                                                onChange={() => 
+                                                                    handleCheckBoxChange(item.name)} 
+                                                            />
+                                                        }
+                                                        label={item.name} 
+                                                    />
+                                                ))
+                                            }
+                                        </FormGroup>
+                                    </div>
+                                ))
                         }
                     </div>
                     <div className='pt-5'>
-                        <Button variant='contained' disabled={false} type='submit'>{true ? "Add to cart" : "Out of stock"}</Button>
+                        <Button 
+                            variant='contained' 
+                            disabled={!item.available || item.ingredients.length === 0} 
+                            type='submit'
+                        >
+                            {item.available && item.ingredients.length > 0 
+                                ? "Add to cart" 
+                                : "Out of stock"}
+                        </Button>
                     </div>
                 </form>
             </AccordionDetails>

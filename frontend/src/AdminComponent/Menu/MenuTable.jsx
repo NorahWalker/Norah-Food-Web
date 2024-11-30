@@ -1,10 +1,10 @@
-import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, IconButton, Avatar, Chip } from '@mui/material'
+import { Box, Card, CardHeader, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Table, IconButton, Avatar, Chip, Button } from '@mui/material'
 import React, { useEffect } from 'react'
 import CreateIcon from '@mui/icons-material/Create';
 import { Delete } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteFoodAction, getMenuItemsByRestaurantId } from '../../component/State/Menu/Action';
+import { deleteFoodAction, getMenuItemsByRestaurantId, updateMenuItemsAvaibility } from '../../component/State/Menu/Action';
 
 
 
@@ -29,6 +29,10 @@ export const MenuTable = () => {
 
     const handleDeleteFood = (foodId) => {
         dispatch(deleteFoodAction({ foodId, jwt }))
+    }
+
+    const handleUpdateAvailability = (foodId) => {
+        dispatch(updateMenuItemsAvaibility({ foodId, jwt }));
     }
 
     return (
@@ -67,7 +71,11 @@ export const MenuTable = () => {
                                         {item.ingredients.map((ingredient) => <Chip label={ingredient.name} />)}
                                     </TableCell>
                                     <TableCell align="right">$ {item.price}</TableCell>
-                                    <TableCell align="right">{item.available ? "in_stock" : "out_of_stock"}</TableCell>
+                                    <TableCell align="right">
+                                        <Button onClick={() => handleUpdateAvailability(item.id)}>
+                                            {item.available ? "in_stock" : "out_of_stock"}
+                                        </Button>
+                                    </TableCell>
                                     <TableCell align="right">
                                         <IconButton color='primary' onClick={() => handleDeleteFood(item.id)}>
                                             <Delete />

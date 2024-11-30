@@ -2,6 +2,7 @@ package com.norah.service;
 
 import com.norah.model.Category;
 import com.norah.model.Food;
+import com.norah.model.IngredientsItem;
 import com.norah.model.Restaurant;
 import com.norah.repository.FoodRepository;
 import com.norah.request.CreateFoodRequest;
@@ -58,6 +59,13 @@ public class FoodServiceImp implements FoodService {
 
         List<Food> foods = foodRepository.findByRestaurantId(restaurantId);
 
+        // Lọc ingredients cho mỗi món ăn
+        foods.forEach(food -> {
+            food.setIngredients(food.getIngredients().stream()
+                .filter(IngredientsItem::isInStock)
+                .collect(Collectors.toList()));
+        });
+
         if(isVegetarian){
             foods = filterByVegetarian(foods, isVegetarian);
         }
@@ -107,10 +115,17 @@ public class FoodServiceImp implements FoodService {
     public Food findFoodById(Long foodId) throws Exception {
         Optional<Food> optionalFood = foodRepository.findById(foodId);
 
-        if(optionalFood.isEmpty()){
+        if(optionalFood.isEmpty()) {
             throw new Exception("Food not exists");
         }
-        return optionalFood.get();
+        
+        Food food = optionalFood.get();
+        // Lọc chỉ lấy ingredients đang in_stock
+        food.setIngredients(food.getIngredients().stream()
+            .filter(IngredientsItem::isInStock)
+            .collect(Collectors.toList()));
+        
+        return food;
     }
 
     @Override
