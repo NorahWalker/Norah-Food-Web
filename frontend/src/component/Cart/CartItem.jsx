@@ -4,7 +4,7 @@ import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { removeCartItem, updateCartItem } from '../State/Cart/Action';
+import { removeCartItem, updateCartItem, findCart } from '../State/Cart/Action';
 
 export const CartItem = ({ item }) => {
     const { auth, cart } = useSelector(store => store);
@@ -26,7 +26,9 @@ export const CartItem = ({ item }) => {
 
     const handleRemoveCartItem = () => {
         dispatch(removeCartItem({ cartItemId: item.id, jwt: auth.jwt || jwt }))
-
+            .then(() => {
+                dispatch(findCart(auth.jwt || jwt));
+            });
     }
 
     return (

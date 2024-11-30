@@ -31,6 +31,14 @@ function App() {
     dispatch(getRestaurantByUserId(auth.jwt || jwt));
   }, [auth.user])
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+        dispatch(findCart(jwt));
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [dispatch, jwt]);
+
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />

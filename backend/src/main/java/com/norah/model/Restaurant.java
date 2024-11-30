@@ -52,4 +52,21 @@ public class Restaurant {
     @JsonIgnore
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL)
     private List<Food> foods=new ArrayList<>();
+
+    @Column(name = "total_revenue")
+    private Double totalRevenue = 0.0;
+
+    @Column(name = "total_orders")
+    private Integer totalOrders = 0;
+
+    @Column(name = "active_menu_items")
+    private Integer activeMenuItems = 0;
+
+    public void incrementTotalOrders() {
+        this.totalOrders = (this.totalOrders != null ? this.totalOrders : 0) + 1;
+    }
+
+    public void addToRevenue(Double amount) {
+        this.totalRevenue = (this.totalRevenue != null ? this.totalRevenue : 0.0) + amount;
+    }
 }

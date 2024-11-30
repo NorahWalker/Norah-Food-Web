@@ -33,6 +33,9 @@ public class OrderServiceImp implements OrderService {
     @Autowired
     private CartService cartService;
 
+    @Autowired
+    private RestaurantRepository restaurantRepository;
+
     @Override
     public Order createOrder(OrderRequest orderRequest, User user) throws Exception {
         Restaurant restaurant = restaurantService.findRestaurantById(orderRequest.getRestaurantId());
@@ -70,7 +73,6 @@ public class OrderServiceImp implements OrderService {
 
         Order savedOrder = orderRepository.save(createdOrder);
         restaurant.getOrders().add(savedOrder);
-        
 
         return savedOrder;
     }
@@ -78,15 +80,16 @@ public class OrderServiceImp implements OrderService {
     @Override
     public Order updateOrder(Long orderId, String orderStatus) throws Exception {
         Order order = findOrderById(orderId);
-        if (orderStatus.equals("OUT_FOR_DELIVERY")
-                || orderStatus.equals("DELIVERED")
-                || orderStatus.equals("COMPLETED")
-                || orderStatus.equals("PENDING")) {
-
-            order.setOrderStatus(orderStatus);
-            return orderRepository.save(order);
+        
+        if (orderStatus.equals("COMPLETED")) {
+            Restaurant restaurant = order.getRestaurant();
+            restaurant.incrementTotalOrders();
+            // restaurant.addToRevenue(order.getTotalAmount());
+            restaurantRepository.save(restaurant);
         }
-        throw new Exception("Please select a valid order status");
+        
+        order.setOrderStatus(orderStatus);
+        return orderRepository.save(order);
     }
 
     @Override
@@ -95,6 +98,7 @@ public class OrderServiceImp implements OrderService {
         Order order = findOrderById(orderId);
         orderRepository.deleteById(orderId);
 
+        
     }
 
     @Override

@@ -24,7 +24,7 @@ export const Orders = () => {
                 <p className="text-gray-400">Track and manage all your restaurant orders</p>
             </div>
 
-            <div className="flex flex-wrap gap-4 mb-8">
+            {/* <div className="flex flex-wrap gap-4 mb-8">
                 {orderStatus.map((status) => (
                     <Chip
                         key={status.value}
@@ -37,7 +37,7 @@ export const Orders = () => {
                         }`}
                     />
                 ))}
-            </div>
+            </div> */}
 
             <Card className="bg-gray-800 border border-gray-700 shadow-xl">
                 <OrderTable filterValue={filterValue} />

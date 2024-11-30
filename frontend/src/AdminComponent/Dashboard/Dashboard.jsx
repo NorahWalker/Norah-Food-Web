@@ -5,14 +5,12 @@ import { OrderTable } from '../Orders/OrderTable'
 import { ShoppingBagIcon, CurrencyDollarIcon } from '@heroicons/react/24/outline'
 import { Bars3Icon as MenuIcon } from '@heroicons/react/24/outline'
 import { MoreVert as MoreVertIcon } from '@mui/icons-material'
-import { Add as AddIcon } from '@mui/icons-material'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { getRestaurantStats } from '../../component/State/Restaurant/Action'
-
-
 
 export const RestaurantDashboard = () => {
   const dispatch = useDispatch()
+  const { restaurant, restaurantOrder, menu } = useSelector(store => store)
   const [stats, setStats] = useState({
     totalOrders: 0,
     revenue: 0,
@@ -21,8 +19,21 @@ export const RestaurantDashboard = () => {
 
   useEffect(() => {
     const jwt = localStorage.getItem("jwt");
-    dispatch(getRestaurantStats(jwt));
-  }, [dispatch]);
+    if (restaurant?.userRestaurant?.id) {
+      dispatch(getRestaurantStats(jwt));
+    }
+  }, [dispatch, restaurant?.userRestaurant?.id]);
+
+
+  useEffect(() => {
+    if (restaurant?.stats) {
+      setStats({
+        totalOrders: restaurant.stats.totalOrders || 0,
+        revenue: restaurant.stats.revenue || 0,
+        activeMenuItems: restaurant.stats.activeMenuItems || 0
+      });
+    }
+  }, [restaurant?.stats]);
 
   return (
     <div className="p-8 bg-black min-h-screen">
@@ -33,7 +44,7 @@ export const RestaurantDashboard = () => {
         <p className="text-gray-400">Welcome back to your restaurant command center</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <StatsCard 
           title="Total Orders"
           value={stats.totalOrders}
@@ -49,7 +60,7 @@ export const RestaurantDashboard = () => {
           value={stats.activeMenuItems}
           icon={<MenuIcon className="h-8 w-8 text-purple-500"/>}
         />
-      </div>
+      </div> */}
 
       <Grid container spacing={4}>
         <Grid item xs={12} lg={7}>

@@ -1,16 +1,24 @@
 import { IconButton, Avatar, Badge, Box } from '@mui/material'
-import React from 'react'
+import React, { useEffect } from 'react'
 import SearchIcon from '@mui/icons-material/Search';
 import { pink } from '@mui/material/colors';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import './Navbar.css'
 import { Person } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { findCart } from '../../component/State/Cart/Action';
 
 export const Navbar = () => {
     const { auth, cart } = useSelector(store => store);
     const navigate = useNavigate()
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        if (auth.jwt) {
+            dispatch(findCart(auth.jwt));
+        }
+    }, [auth.jwt, cart.cartItems.length]);
 
     const handleAvatarClick = () => {
         if (auth.user?.role === "ROLE_CUSTOMER") {
@@ -50,7 +58,16 @@ export const Navbar = () => {
 
                 <div className=''>
                     <IconButton onClick={() => navigate("/cart")}>
-                        <Badge color="primary" badgeContent={cart.cart?.items.length}>
+                        <Badge 
+                            color="warning"
+                            badgeContent={cart.cart?.items.length}
+                            sx={{
+                                "& .MuiBadge-badge": {
+                                    backgroundColor: "#ff9800",
+                                    color: "black"
+                                }
+                            }}
+                        >
                             <ShoppingCartIcon sx={{ fontSize: "1.5rem" }} />
                         </Badge>
 

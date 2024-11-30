@@ -38,7 +38,7 @@ const cartReducer = (state = initialState, action) => {
                     cartItems: [...state.cartItems, action.payload],
                     cart: {
                         ...state.cart,
-                        total: state.cart.total + action.payload.totalPrice
+                        items: [...state.cart.items, action.payload]
                     }
                 };
             
@@ -60,7 +60,8 @@ const cartReducer = (state = initialState, action) => {
             return {
                 ...state,
                 loading: false,
-                cartItems: state.cartItems.filter((item) => item.id !== action.payload),
+                cart: action.payload,
+                cartItems: action.payload.items
             };
 
         case actionTypes.FIND_CART_FAILURE:

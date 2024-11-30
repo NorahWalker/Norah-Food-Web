@@ -3,7 +3,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import React, { useState } from 'react'
 import { categorizeIngredients } from '../util/categorizeIngredients';
 import { useDispatch } from 'react-redux';
-import { addItemToCart } from '../State/Cart/Action';
+import { addItemToCart, findCart } from '../State/Cart/Action';
 
 
 const ingredients = [
@@ -42,7 +42,9 @@ const MenuCard = ({ item }) => {
             }
         }
         dispatch(addItemToCart(reqData))
-        console.log("reqData", reqData)
+            .then(() => {
+                dispatch(findCart(localStorage.getItem("jwt")));
+            });
     }
 
 

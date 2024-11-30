@@ -228,7 +228,7 @@ export const getRestaurantsCategory = ({ jwt, restaurantId }) => {
 export const getRestaurantStats = (jwt) => {
     return async (dispatch) => {
         try {
-            const { data } = await api.get(`/api/admin/restaurant/stats`, {
+            const { data } = await api.get(`/api/admin/restaurants/stats`, {
                 headers: {
                     Authorization: `Bearer ${jwt}`,
                 }

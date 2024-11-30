@@ -55,11 +55,11 @@ export const addItemToCart = (reqData) => {
                     Authorization: `Bearer ${reqData.token}`,
                 },
             });
-            console.log("add item to cart", data);
             dispatch({ type: ADD_ITEM_TO_CART_SUCCESS, payload: data });
+            return Promise.resolve(data);
         } catch (error) {
-            console.log("error", error);
             dispatch({ type: ADD_ITEM_TO_CART_FAILURE, payload: error.message });
+            return Promise.reject(error);
         }
     }
 };
@@ -91,11 +91,11 @@ export const removeCartItem = ({ cartItemId, jwt }) => {
                     Authorization: `Bearer ${jwt}`,
                 },
             });
-            console.log("remove cart item", data);
-            dispatch({ type: REMOVE_CART_ITEM_SUCCESS, payload: cartItemId });
+            dispatch({ type: REMOVE_CART_ITEM_SUCCESS, payload: data });
+            return Promise.resolve(data);
         } catch (error) {
-            console.log("error", error);
             dispatch({ type: REMOVE_CART_ITEM_FAILURE, payload: error.message });
+            return Promise.reject(error);
         }
     }
 };

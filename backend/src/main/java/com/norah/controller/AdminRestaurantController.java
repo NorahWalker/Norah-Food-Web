@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/admin/restaurants")
 public class AdminRestaurantController {
@@ -83,5 +86,18 @@ public class AdminRestaurantController {
         return new ResponseEntity<>(restaurant, HttpStatus.OK);
     }
 
+    // @GetMapping("/stats")
+    // public ResponseEntity<Map<String, Object>> getRestaurantStats(
+    //         @RequestHeader("Authorization") String jwt) throws Exception {
+    //     User user = userService.findUserByJwtToken(jwt);
+    //     Restaurant restaurant = restaurantService.findByOwnerId(user.getId());
+        
+    //     Map<String, Object> stats = new HashMap<>();
+    //     stats.put("totalOrders", restaurant.getTotalOrders());
+    //     stats.put("revenue", restaurant.getTotalRevenue());
+    //     stats.put("activeMenuItems", foodRepository.countByRestaurantIdAndAvailableTrue(restaurant.getId()));
+        
+    //     return new ResponseEntity<>(stats, HttpStatus.OK);
+    // }
 
 }

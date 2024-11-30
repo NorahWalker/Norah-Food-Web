@@ -35,12 +35,12 @@ const RestaurantCard = ({item}) => {
                     alt=""
                 />
 
-                <Chip
+                {/* <Chip
                     size="small"
                     className="absolute top-2 left-2"
                     color={item.open ? "success" : "error"}
                     label={item.open ? "Open" : 'Closed'}
-                />
+                /> */}
             </div>
             <div className='p-4 textPart lg:flex w-full justify-between'>
                 <div className='space-y-1'>

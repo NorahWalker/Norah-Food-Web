@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import RestaurantCard from '../Restaurant/RestaurantCard'
 import { useDispatch, useSelector } from 'react-redux'
 import { getUser } from '../State/Authentication/Action';
+import { getRestaurantById } from '../State/Restaurant/Action';
 
 export const Favourites = () => {
     const dispatch = useDispatch();
@@ -11,6 +12,9 @@ export const Favourites = () => {
     useEffect(() => {
         if(jwt) {
             dispatch(getUser(jwt));
+            auth.favorite.forEach(restaurant => {
+                dispatch(getRestaurantById({restaurantId: restaurant.id, jwt}));
+            });
         }
     }, []);
     return (
