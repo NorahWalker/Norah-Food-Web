@@ -1,4 +1,4 @@
-import { CREATE_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENTS, CREATE_INGREDIENT_SUCCESS, UPDATE_STOCK } from "./ActionType";
+import { CREATE_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENTS, CREATE_INGREDIENT_SUCCESS, UPDATE_STOCK, DELETE_INGREDIENT_SUCCESS, DELETE_INGREDIENT_CATEGORY_SUCCESS } from "./ActionType";
 
 
 
@@ -40,6 +40,18 @@ export default function ingredientsReducer(state = initialState, action) {
                 update: action.payload,
                 ingredients: state.ingredients.map((item) => 
                     item.id === action.payload.id ? action.payload : item)
+            };
+
+        case DELETE_INGREDIENT_SUCCESS:
+            return {
+                ...state,
+                ingredients: state.ingredients.filter(item => item.id !== action.payload)
+            };
+
+        case DELETE_INGREDIENT_CATEGORY_SUCCESS:
+            return {
+                ...state,
+                category: state.category.filter(item => item.id !== action.payload)
             };
 
         default:    

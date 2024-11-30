@@ -1,10 +1,12 @@
 package com.norah.service;
 
+import com.norah.model.Food;
 import com.norah.model.IngredientsCategory;
 import com.norah.model.IngredientsItem;
 import com.norah.model.Restaurant;
 import com.norah.repository.IngredientCategoryRepository;
 import com.norah.repository.IngredientItemRepository;
+import com.norah.repository.FoodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +24,9 @@ public class IngredientServiceImp implements IngredientsService{
 
     @Autowired
     private RestaurantService restaurantService;
+
+    @Autowired
+    private FoodRepository foodRepository;
 
     @Override
     public IngredientsCategory createIngredientsCategory(String name, Long restaurantId) throws Exception {
@@ -89,5 +94,39 @@ public class IngredientServiceImp implements IngredientsService{
         ingredientsItem.setInStock(!ingredientsItem.isInStock());
 
         return ingredientItemRepository.save(ingredientsItem);
+    }
+
+    @Override
+    public void deleteIngredient(Long id) throws Exception {
+        Optional<IngredientsItem> opt = ingredientItemRepository.findById(id);
+        if(opt.isEmpty()) {
+            throw new Exception("Ingredient not found");
+        }
+        IngredientsItem ingredient = opt.get();
+        
+  
+        List<Food> foods = foodRepository.findByIngredientsId(id);
+        for(Food food : foods) {
+            food.getIngredients().remove(ingredient);
+            foodRepository.save(food);
+        }
+        
+        ingredientItemRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteIngredientCategory(Long id) throws Exception {
+        Optional<IngredientsCategory> opt = ingredientCategoryRepository.findById(id);
+        if(opt.isEmpty()) {
+            throw new Exception("Category not found");
+        }
+        IngredientsCategory category = opt.get();
+        
+      
+        for(IngredientsItem ingredient : category.getIngredients()) {
+            deleteIngredient(ingredient.getId());
+        }
+        
+        ingredientCategoryRepository.deleteById(id);
     }
 }

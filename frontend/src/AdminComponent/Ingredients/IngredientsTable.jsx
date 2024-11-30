@@ -4,7 +4,7 @@ import CreateIcon from '@mui/icons-material/Create';
 import { Delete } from '@mui/icons-material';
 import { CreateIngredientsForm } from './CreateIngredientsForm';
 import { useDispatch, useSelector } from 'react-redux';
-import { getIngredientsOfRestaurant, updateStockOfIngredient } from '../../component/State/Ingredients/Action';
+import { getIngredientsOfRestaurant, updateStockOfIngredient, deleteIngredient } from '../../component/State/Ingredients/Action';
 
 
 const orders = [1, 1, 1, 1, 1, 1]
@@ -38,6 +38,10 @@ export const IngredientsTable = () => {
         dispatch(updateStockOfIngredient({ id, jwt }))
     }
 
+    const handleDeleteIngredient = (id) => {
+        dispatch(deleteIngredient({ id, jwt }));
+    }
+
     return (
         <Box>
             <Card className='mt-1'>
@@ -56,6 +60,7 @@ export const IngredientsTable = () => {
                                 <TableCell align="right">Name</TableCell>
                                 <TableCell align="right">Category</TableCell>
                                 <TableCell align="right">Avaiblability</TableCell>
+                                <TableCell align="right">Delete</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -72,6 +77,11 @@ export const IngredientsTable = () => {
                                     <TableCell align="right">{item.category.name}</TableCell>
                                     <TableCell align="right">
                                         <Button onClick={() => handleUpdateStock(item.id)}>{item.inStock ? "in_stock" : "out_of_stock"}</Button>
+                                    </TableCell>
+                                    <TableCell align="right">
+                                        <IconButton color='error' onClick={() => handleDeleteIngredient(item.id)}>
+                                            <Delete />
+                                        </IconButton>
                                     </TableCell>
 
                                 </TableRow>

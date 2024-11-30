@@ -4,7 +4,7 @@ import CreateIcon from '@mui/icons-material/Create';
 import { Delete } from '@mui/icons-material';
 import { CreateIngredientsCategoryForm } from './CreateIngredientsCategoryForm';
 import { useDispatch, useSelector } from 'react-redux';
-import { getIngredientCategory } from '../../component/State/Ingredients/Action';
+import { getIngredientCategory, deleteIngredientCategory } from '../../component/State/Ingredients/Action';
 
 
 const orders = [1, 1, 1, 1, 1, 1]
@@ -34,6 +34,10 @@ export const IngredientsCategoryTable = () => {
         dispatch(getIngredientCategory({id: restaurant.userRestaurant.id, jwt}))
     }, [])
 
+    const handleDeleteCategory = (id) => {
+        dispatch(deleteIngredientCategory({ id, jwt }));
+    }
+
     return (
         <Box>
             <Card className='mt-1'>
@@ -50,6 +54,7 @@ export const IngredientsCategoryTable = () => {
                             <TableRow>
                                 <TableCell align="left">Id</TableCell>
                                 <TableCell align="right">Name</TableCell>
+                                <TableCell align="right">Delete</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
@@ -62,8 +67,11 @@ export const IngredientsCategoryTable = () => {
                                         {item.id}
                                     </TableCell>
                                     <TableCell align="right">{item.name}</TableCell>
-
-
+                                    <TableCell align="right">
+                                        <IconButton color='error' onClick={() => handleDeleteCategory(item.id)}>
+                                            <Delete />
+                                        </IconButton>
+                                    </TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>

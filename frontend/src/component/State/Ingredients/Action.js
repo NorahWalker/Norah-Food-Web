@@ -1,9 +1,5 @@
-
 import { api } from "../../Config/api";
-import { CREATE_INGREDIENT_CATEGORY_SUCCESS, CREATE_INGREDIENT_SUCCESS, GET_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENTS, UPDATE_STOCK } from "./ActionType";
-
-
-
+import { CREATE_INGREDIENT_CATEGORY_SUCCESS, CREATE_INGREDIENT_SUCCESS, GET_INGREDIENT_CATEGORY_SUCCESS, GET_INGREDIENTS, UPDATE_STOCK, DELETE_INGREDIENT_SUCCESS, DELETE_INGREDIENT_CATEGORY_SUCCESS } from "./ActionType";
 
 export const getIngredientsOfRestaurant = ({ jwt, id }) => {
     return async (dispatch) => {
@@ -83,5 +79,35 @@ export const updateStockOfIngredient = ({ jwt, id }) => {
             console.log("error", error);
         }
     }   
+};
+
+export const deleteIngredient = ({ id, jwt }) => {
+    return async (dispatch) => {
+        try {
+            await api.delete(`/api/admin/ingredients/${id}`, {
+                headers: {
+                    Authorization: `Bearer ${jwt}`,
+                }
+            });
+            dispatch({type: DELETE_INGREDIENT_SUCCESS, payload: id});
+        } catch (error) {
+            console.log("error", error);
+        }
+    }
+};
+
+export const deleteIngredientCategory = ({ id, jwt }) => {
+    return async (dispatch) => {
+        try {
+            await api.delete(`/api/admin/ingredients/category/${id}`, {
+                headers: {
+                    Authorization: `Bearer ${jwt}`,
+                }
+            });
+            dispatch({type: DELETE_INGREDIENT_CATEGORY_SUCCESS, payload: id});
+        } catch (error) {
+            console.log("error", error);
+        }
+    }
 };
 

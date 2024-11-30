@@ -63,4 +63,16 @@ public class IngredientController {
 
         return new ResponseEntity<>(items, HttpStatus.OK);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteIngredient(@PathVariable Long id) throws Exception {
+        ingredientsService.deleteIngredient(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @DeleteMapping("/category/{id}")
+    public ResponseEntity<Void> deleteIngredientCategory(@PathVariable Long id) throws Exception {
+        ingredientsService.deleteIngredientCategory(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 }
