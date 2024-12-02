@@ -17,7 +17,7 @@ import { getMenuItemsByRestaurantId } from '../State/Menu/Action';
 const foodTypes = [
     { label: "All", value: "all" },
     { label: "Vegetarian only", value: "vegetarian" },
-    { label: "Non-vegetarian", value: "non_veg" },
+    { label: "Non-vegetarian", value: "non_vegetarian" },
     { label: "Seasonal", value: "seasonal" }
 ]
 
@@ -59,7 +59,7 @@ const RestaurantDetails = () => {
             restaurantId: id,
             jwt,
             vegetarian: foodType === "vegetarian",
-            nonVegetarian: foodType === "non_vegetarian",
+            nonVegetarian: foodType === "non_veg",
             seasonal: foodType === "seasonal",
             foodCategory: selectedCategory,
         }))

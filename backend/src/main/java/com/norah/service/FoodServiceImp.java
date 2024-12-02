@@ -73,7 +73,7 @@ public class FoodServiceImp implements FoodService {
             .filter(food -> {
                 boolean matchesVegetarian = !isVegetarian || food.isVegetarian();
                 boolean matchesNonVeg = !isNonVegetarian || !food.isVegetarian();
-                boolean matchesSeasonal = !isSeasonal || food.isSeasonal();
+                boolean matchesSeasonal = !isSeasonal || (isSeasonal && food.isSeasonal());
                 boolean matchesCategory = foodCategory == null || foodCategory.isEmpty() || 
                     (food.getFoodcategory() != null && 
                      food.getFoodcategory().getName().equals(foodCategory));
