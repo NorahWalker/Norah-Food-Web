@@ -260,6 +260,22 @@ export const searchRestaurants = ({keyword, jwt}) => {
   };
 };
 
+export const getRestaurantByUser = (jwt) => async (dispatch) => {
+    dispatch({ type: GET_RESTAURANT_BY_USER_ID_REQUEST });
+    try {
+        const { data } = await api.get(`/api/restaurants/user`, {
+            headers: {
+                'Authorization': `Bearer ${jwt}`,
+                'Content-Type': 'application/json'
+            }
+        });
+        dispatch({ type: GET_RESTAURANT_BY_USER_ID_SUCCESS, payload: data });
+    } catch (error) {
+        console.error("Get restaurant by user error:", error);
+        dispatch({ type: GET_RESTAURANT_BY_USER_ID_FAILURE, payload: error.message });
+    }
+};
+
 
 
 

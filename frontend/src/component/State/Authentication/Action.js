@@ -69,7 +69,7 @@ export const getUser = (jwt) => async (dispatch) => {
             throw new Error('No JWT token provided');
         }
 
-        const response = await api.get(`${API_URL}/api/users/profile`, {
+        const response = await api.get(`/api/users/profile`, {
             headers: {
                 Authorization: `Bearer ${jwt}`
             }
@@ -79,8 +79,24 @@ export const getUser = (jwt) => async (dispatch) => {
             throw new Error('No response from server');
         }
 
-        dispatch({ type: GET_USER_SUCCESS, payload: response.data });
-        console.log("user profile", response.data);
+        const userData = response.data;
+        
+        // If user has favorites, fetch the full restaurant details for each
+        if (userData.favourites && userData.favourites.length > 0) {
+            const favoriteDetails = await Promise.all(
+                userData.favourites.map(async (fav) => {
+                    const restaurantResponse = await api.get(`/api/restaurants/${fav.id}`, {
+                        headers: {
+                            Authorization: `Bearer ${jwt}`
+                        }
+                    });
+                    return restaurantResponse.data;
+                })
+            );
+            userData.favourites = favoriteDetails;
+        }
+
+        dispatch({ type: GET_USER_SUCCESS, payload: userData });
 
     } catch (error) {
         console.log("Error", error);
@@ -104,20 +120,21 @@ export const getUserAddress = (jwt) => async (dispatch) => {
 export const addToFavorite = ({ jwt, restaurantId }) => async (dispatch) => {
     dispatch({ type: ADD_TO_FAVORITE_REQUEST });
     try {
-        const { data } = await api.put(`${API_URL}/api/restaurants/${restaurantId}/add-favourites`, {}, {
+        const { data } = await api.put(`/api/restaurants/${restaurantId}/add-favourites`, {}, {
             headers: {
-                Authorization: `Bearer ${jwt}`
+                'Authorization': `Bearer ${jwt}`,
+                'Content-Type': 'application/json'
             }
         });
 
         dispatch({ type: ADD_TO_FAVORITE_SUCCESS, payload: data });
-        console.log("added to favorite", data)
+        await dispatch(getUser(jwt));
 
     } catch (error) {
-        dispatch({ type: ADD_TO_FAVORITE_FAILURE, payload: error });
-        console.log("Error", error);
+        console.error("Add to favorite error:", error);
+        dispatch({ type: ADD_TO_FAVORITE_FAILURE, payload: error.message });
     }
-}
+};
 
 export const logout = () => async (dispatch) => {
     localStorage.removeItem("jwt");

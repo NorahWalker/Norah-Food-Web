@@ -1,4 +1,4 @@
-import { Grid, Card, CardHeader } from '@mui/material'
+import { Grid } from '@mui/material'
 import React from 'react'
 import { IngredientsTable } from './IngredientsTable'
 import { IngredientsCategoryTable } from './IngredientsCategoryTable'
@@ -12,7 +12,15 @@ export const Ingredients = () => {
         </h1>
         <p className="text-gray-400 mt-2">Manage your restaurant ingredients</p>
       </div>
-      <IngredientsCategoryTable />
+      
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <IngredientsCategoryTable />
+        </Grid>
+        <Grid item xs={12}>
+          <IngredientsTable />
+        </Grid>
+      </Grid>
     </div>
   )
 }

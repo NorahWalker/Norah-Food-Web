@@ -32,17 +32,11 @@ export const authReducer = (state = initialState, action) => {
         case ADD_TO_FAVORITE_SUCCESS:
             return {
                 ...state,
-                isLoading: false,
-                error: null,
-                favorite: isPresentInFavorite(state.favorite, action.payload)
-                    ? state.favorite.filter((item) => item.id !== action.payload.id)
-                    : [action.payload, ...state.favorite],
-                user: {
-                    ...state.user,
-                    favourites: isPresentInFavorite(state.favorite, action.payload)
-                        ? state.favorite.filter((item) => item.id !== action.payload.id)
-                        : [action.payload, ...state.favorite]
-                }
+                loading: false,
+                favorite: state.favorite.some(item => item.id === action.payload.id)
+                    ? state.favorite.filter(item => item.id !== action.payload.id)
+                    : [...state.favorite, action.payload],
+                error: null
             };
 
 
@@ -55,7 +49,7 @@ export const authReducer = (state = initialState, action) => {
         case LOGIN_FAILURE:
         case GET_USER_FAILURE:
         case ADD_TO_FAVORITE_FAILURE:
-            return { ...state, isLoading: false, error: action.payload, success: null, };
+            return { ...state, loading: false, error: action.payload, success: null, };
 
         default:
             return state;

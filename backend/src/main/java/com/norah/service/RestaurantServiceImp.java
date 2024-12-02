@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class RestaurantServiceImp implements RestaurantService {
@@ -80,7 +81,10 @@ public class RestaurantServiceImp implements RestaurantService {
 
     @Override
     public List<Restaurant> getAllRestaurants() {
-        return restaurantRepository.findAll();
+        List<Restaurant> allRestaurants = restaurantRepository.findAll();
+        return allRestaurants.stream()
+            .filter(Restaurant::isOpen)
+            .collect(Collectors.toList());
     }
 
     @Override

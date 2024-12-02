@@ -13,34 +13,34 @@ const RestaurantCard = ({item}) => {
     const jwt = localStorage.getItem("jwt")
     const {auth} = useSelector(store=>store)
 
-
-    const handleAddToFavorite=()=>{
+    const handleAddToFavorite = () => {
         dispatch(addToFavorite({restaurantId:item.id,jwt}))
     }   
 
     const handleNavigateToRestaurant = () => {
-        if(item.open){
+        if(item.open) {
             navigate(`/restaurant/${item.address.city}/${item.name}/${item.id}`)
+        } else {
+            alert("This restaurant is currently closed")
         }
     }
-    console.log("Restaurant data:", item);
+
+
+
     return (
         <Card className='w-[18rem]'>
-
-            <div className={`${true ? 'cursor-pointer' : "cursor-not-allowed"} relative`}>
-
+            <div className='relative'>
                 <img
                     className='w-full h-[10rem] rounded-t-md object-cover'
                     src={item.images[0]}
                     alt=""
                 />
-
-                {/* <Chip
+                <Chip
                     size="small"
                     className="absolute top-2 left-2"
                     color={item.open ? "success" : "error"}
-                    label={item.open ? "Open" : 'Closed'}
-                /> */}
+                    label={item.open ? "Open" : "Closed"}
+                />
             </div>
             <div className='p-4 textPart lg:flex w-full justify-between'>
                 <div className='space-y-1'>

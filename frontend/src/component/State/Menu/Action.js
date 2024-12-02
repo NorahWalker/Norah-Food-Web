@@ -52,7 +52,7 @@ export const getMenuItemsByRestaurantId = (reqData) => {
                 &seasonal=${reqData.seasonal} 
                 &food_category=${reqData.foodCategory}`,
                 {
-                    headers: { Authorization: `Bearer ${reqData.jwt}`, }
+                    headers: { Authorization: `Bearer ${reqData.jwt}`}
                 }
             );
             console.log("get menu items by restaurant id", data);
