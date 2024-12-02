@@ -56,55 +56,32 @@ public class FoodServiceImp implements FoodService {
     public List<Food> getRestaurantFood(Long restaurantId,
                                         boolean isVegetarian,
                                         boolean isNonVegetarian,
-                                        boolean isSeasonal, String foodCategory) {
+                                        boolean isSeasonal,
+                                        String foodCategory) {
 
         List<Food> foods = foodRepository.findByRestaurantId(restaurantId);
 
-        // Lọc ingredients cho mỗi món ăn
+        // Filter ingredients in stock
         foods.forEach(food -> {
             food.setIngredients(food.getIngredients().stream()
                 .filter(IngredientsItem::isInStock)
                 .collect(Collectors.toList()));
         });
 
-        if(isVegetarian){
-            foods = filterByVegetarian(foods, isVegetarian);
-        }
-
-        if(isNonVegetarian){
-            foods = filterByNonVegetarian(foods, isNonVegetarian);
-        }
-
-        if(isSeasonal){
-            foods = filterBySeasonal(foods, isSeasonal);
-        }
-
-        if(foodCategory != null && !foodCategory.equals("")){
-            foods = filterByCategory(foods, foodCategory);
-        }
-
-        return foods;
-    }
-
-    private List<Food> filterByCategory(List<Food> foods, String foodCategory) {
-        return foods.stream().filter(food -> {
-            if(food.getFoodcategory()!= null){
-                return food.getFoodcategory().getName().equals(foodCategory);
-            }
-            return false;
-        }).collect(Collectors.toList());
-    }
-
-    private List<Food> filterBySeasonal(List<Food> foods, boolean isSeasonal) {
-        return foods.stream().filter(food -> food.isSeasonal()== isSeasonal).collect(Collectors.toList());
-    }
-
-    private List<Food> filterByNonVegetarian(List<Food> foods, boolean isNonVegetarian) {
-        return foods.stream().filter(food -> food.isVegetarian() == false).collect(Collectors.toList());
-    }
-
-    private List<Food> filterByVegetarian(List<Food> foods, boolean isVegetarian) {
-        return foods.stream().filter(food -> food.isVegetarian() == isVegetarian).collect(Collectors.toList());
+        // Apply filters
+        return foods.stream()
+            .filter(food -> {
+                boolean matchesVegetarian = !isVegetarian || food.isVegetarian();
+                boolean matchesNonVeg = !isNonVegetarian || !food.isVegetarian();
+                boolean matchesSeasonal = !isSeasonal || food.isSeasonal();
+                boolean matchesCategory = foodCategory == null || foodCategory.isEmpty() || 
+                    (food.getFoodcategory() != null && 
+                     food.getFoodcategory().getName().equals(foodCategory));
+                
+                return matchesVegetarian && matchesNonVeg && 
+                       matchesSeasonal && matchesCategory;
+            })
+            .collect(Collectors.toList());
     }
 
     @Override
@@ -121,7 +98,7 @@ public class FoodServiceImp implements FoodService {
         }
         
         Food food = optionalFood.get();
-        // Lọc chỉ lấy ingredients đang in_stock
+  
         food.setIngredients(food.getIngredients().stream()
             .filter(IngredientsItem::isInStock)
             .collect(Collectors.toList()));

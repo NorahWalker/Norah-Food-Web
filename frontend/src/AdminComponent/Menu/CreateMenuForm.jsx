@@ -231,8 +231,8 @@ export const CreateMenuForm = () => {
                                     onChange={formik.handleChange}
                                     name="vegetarian"
                                 >
-                                    <MenuItem value={10}>Yes</MenuItem>
-                                    <MenuItem value={20}>No</MenuItem>
+                                    <MenuItem value={true}>Yes</MenuItem>
+                                    <MenuItem value={false}>No</MenuItem>
                                 </Select>
                             </FormControl>
 
