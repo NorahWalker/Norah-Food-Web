@@ -38,8 +38,13 @@ export const OrderTable = () => {
     }
 
     useEffect(() => {
-        dispatch(fetchRestaurantOrders({ restaurantId: restaurant.userRestaurant?.id, jwt }))
-    }, [])
+        if (restaurant.userRestaurant?.id) {
+            dispatch(fetchRestaurantOrders({
+                restaurantId: restaurant.userRestaurant.id,
+                jwt
+            }));
+        }
+    }, [restaurant.userRestaurant?.id]);
 
     return (
         <Box>
