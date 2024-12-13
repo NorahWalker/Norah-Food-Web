@@ -43,7 +43,7 @@ public class AppConfig {
         CorsConfiguration cfg = new CorsConfiguration();
         
         cfg.setAllowedOrigins(Arrays.asList(
-            "https://norah-food.vercel.app",
+            "https://norah-food-web.vercel.app",
             "http://localhost:3000"
         ));
         cfg.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
